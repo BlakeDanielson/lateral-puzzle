@@ -23,7 +23,7 @@ The product has a working small-pilot sales path, not a fully operated or valida
 | Find human help | /support | Existing email support, sign-in help, refund, progress and account-deletion instructions. Reachable from all principal pages. |
 | Read privacy practices | /privacy | Existing accurate provider/data summary. Now reachable from the game, including mobile. |
 | Read delivery, cancellation and refunds | /terms | Existing $9 recurring offer, delivery dates, cancellation and seven-day refund window. Clear links before purchase. |
-| Recover from a bad link | 404.html | Added branded recovery page and local-server 404 handling; verify deployed Vercel fallback. |
+| Recover from a bad link | 404.html | Added branded recovery page and local-server 404 handling; deployed Vercel fallback verified with HTTP 404. |
 
 A standalone FAQ, refunds page and contact page are not necessary duplicates: buying FAQs live on pricing, refunds in terms/support, and direct email contact in every customer footer.
 
@@ -41,12 +41,12 @@ A standalone FAQ, refunds page and contact page are not necessary duplicates: bu
 ## Verification and limits
 
 - 31 automated tests passed, covering subscription eligibility, duplicate prevention, customer binding, unauthorized guide/diagnostic access, release timing, purchase consent, failed billing presentation and checkout retry behavior.
-- Local crawl: 12 customer pages, 22 internal resources, no broken internal destinations or anchors; one h1/title per page; recovery route returns 404.
+- Local and production crawls: 12 customer pages, 22 internal resources each, no broken internal destinations or anchors; one h1/title per page; recovery route returns HTTP 404.
 - Browser review: desktop pricing layout; mobile pricing at 390 px; account and game at 320 px without horizontal overflow. Inspected actual page screenshots and DOM. Game help modal closes with Escape and returns focus to its trigger.
 - Core body/notice/button text contrast samples: 10.92:1, 5.97:1, 11.83:1 and 9.35:1. This is a focused accessibility review, not full WCAG certification or a screen-reader test.
 - Prior launch evidence: sandbox payment/guide access/duplicate prevention/cancellation/expiry/failed initial payment passed. Live customer mapping, $9 checkout creation, expiration and portal creation/opening passed without a real payment.
 - This review does not claim a live paid purchase, bank payout or refund was executed. Do not create a real charge just to make a test checklist look complete.
-- No new sign-in email was sent during this review. Earlier production sign-in was verified; current live authenticated state will be checked again after deployment.
+- No new sign-in email was sent during this review. Earlier production sign-in was verified; live authenticated account state was verified again after deployment.
 
 ## Remaining work, ordered by impact
 
@@ -67,3 +67,13 @@ A standalone FAQ, refunds page and contact page are not necessary duplicates: bu
 Reviewed against Stripe's [website checklist](https://docs.stripe.com/get-started/checklist/website) for understandable product descriptions, currency, contact, fulfillment and privacy information. This is a product/engineering review, not a legal opinion or a claim that every card-network requirement is satisfied.
 
 Stripe documents [Checkout expiration](https://docs.stripe.com/api/checkout/sessions/expire) and explicit [portal configuration selection](https://docs.stripe.com/api/customer_portal/sessions/create); the implementation uses these to avoid leaving test checkouts payable and to preserve verified cancellation settings.
+
+## Production verification
+
+- Application commit cf15302 deployed READY to the production alias; build took approximately 11.5 seconds.
+- Public account configuration confirms authEnabled=true and checkoutEnabled=true.
+- Unauthenticated guide, billing-check and billing-write-check requests each return 401.
+- Browser verified live pricing, authenticated free-account state and narrow-screen purchase disclosures. Visiting the checkout-complete return URL without a paid subscription correctly says access is not confirmed; it does not unlock guides.
+- Live AI smoke check on empty-parcel: “Did she order the padded box itself?” returned Yes. One question was saved in the owner's browser puzzle progress; no payment was created.
+- Mobile game footer links are visible after the CSS correction; the how-it-works skip link moves focus to main content. No horizontal overflow found in the tested 320/390 px layouts.
+- New paid guide controls were reviewed in code; they were not exercised under a live paid account, and print-to-PDF output was not independently inspected in this review.
