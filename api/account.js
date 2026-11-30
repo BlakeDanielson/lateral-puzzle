@@ -1,8 +1,10 @@
 import {send,bodyOf,checkRequest,failure,limitAi} from '../lib/http.mjs';
 import {GameError} from '../lib/game-service.mjs';
-import {publicConfig,requireUser,clients,customerFor,membershipFor,checkoutFor,SITE_URL} from '../lib/membership.mjs';
+import * as membership from '../lib/membership.mjs';
 import {sessionGuides} from '../data/session-guides.mjs';
-export default async function handler(req,res){
+export function createAccountHandler(overrides={}) {
+ const {publicConfig,requireUser,clients,customerFor,membershipFor,checkoutFor,SITE_URL}={...membership,...overrides};
+ return async function handler(req,res){
  try{
   if(req.method==='GET')return send(res,200,publicConfig());
   checkRequest(req); limitAi(req);
@@ -26,7 +28,11 @@ export default async function handler(req,res){
    return send(res,200,{guide});
   }
   return send(res,200,{email:user.email,active:membership.active,hasBillingAccount:Boolean(customer),
-   cancelsAtPeriodEnd:membership.subscription?.cancel_at_period_end===true,
+   cancelsAtPeriodEnd:membership.subscription?.cancel_at_period_end===true || (Number.isFinite(membership.subscription?.cancel_at) && membership.subscription.items.data.some(item=>item.price.id===priceId && item.current_period_end===membership.subscription.cancel_at)),
+   cancellationAt:membership.subscription?.cancel_at || null,
    guides:membership.active?sessionGuides.map(({id,title,focus})=>({id,title,focus})):[]});
- }catch(error){if(error instanceof GameError)failure(res,error);else send(res,503,{error:'Membership is temporarily unavailable. Please try again shortly.'});}
+ }catch(error){overrides.onError?.(error);if(error instanceof GameError)failure(res,error);else send(res,503,{error:'Membership is temporarily unavailable. Please try again shortly.'});}
 }
+
+}
+export default createAccountHandler();

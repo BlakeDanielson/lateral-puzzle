@@ -20,7 +20,7 @@ async function refresh(){
  $('subscribe').disabled=!config.checkoutEnabled;
  $('enrollment-note').textContent=config.checkoutEnabled?'$9 USD each month. Renews until cancelled.':'Paid enrollment is not open yet.';
  try{const state=await api('status');$('subscribe').hidden=state.active;$('manage').hidden=!state.hasBillingAccount;
- message(state.active?(state.cancelsAtPeriodEnd?'Your membership is active until the current billing period ends.':'Your membership is active.'):'You have a free account.');
+ message(state.active?(state.cancellationAt?`Your membership ends on ${new Date(state.cancellationAt*1000).toLocaleDateString()}. It will not renew.`:state.cancelsAtPeriodEnd?'Your membership is active until the current billing period ends. It will not renew.':'Your membership is active.'):'You have a free account.');
  $('guides').replaceChildren();for(const guide of state.guides){const row=document.createElement('article');row.append(textNode('h3',guide.title),textNode('p',guide.focus));const button=textNode('button','Open facilitator guide');button.className='button';button.onclick=()=>run(button,async()=>showGuide((await api('guide',{id:guide.id})).guide));row.append(button);$('guides').append(row);}
  }catch(e){message(e.message);}
 }

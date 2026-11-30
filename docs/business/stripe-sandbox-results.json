@@ -1,0 +1,156 @@
+{
+  "startedAt": "2026-11-30T01:47:26.029Z",
+  "account": "acct_1UhH8XDrM2tCG6RD",
+  "checks": [
+    {
+      "name": "Sandbox account verified",
+      "pass": true,
+      "detail": "acct_1UhH8XDrM2tCG6RD"
+    },
+    {
+      "name": "Free account cannot load paid guide",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "Repeated checkout reuses session",
+      "pass": true
+    },
+    {
+      "name": "Checkout is test mode with correct price and user",
+      "pass": true
+    },
+    {
+      "name": "Paid membership recognized by account handler",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Paid account can retrieve guide",
+      "pass": true
+    },
+    {
+      "name": "Paid membership recognized by account handler",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Paid account can retrieve guide",
+      "pass": true
+    },
+    {
+      "name": "Active subscription blocks duplicate purchase",
+      "pass": true,
+      "detail": 409
+    },
+    {
+      "name": "App billing portal session created",
+      "pass": true
+    },
+    {
+      "name": "Portal cancellation retains paid access through period end",
+      "pass": false,
+      "detail": {
+        "status": 200,
+        "email": "sandbox@example.com",
+        "active": true,
+        "hasBillingAccount": true,
+        "cancelsAtPeriodEnd": false,
+        "guides": [
+          {
+            "id": "wet-street",
+            "title": "What changed between the two moments?",
+            "focus": "Continuity and hidden purpose"
+          },
+          {
+            "id": "finish-line",
+            "title": "Who was actually faster?",
+            "focus": "Comparing the right measurement"
+          },
+          {
+            "id": "quiet-bid",
+            "title": "A bid without a word",
+            "focus": "Recognizing an assumed rule"
+          },
+          {
+            "id": "back-cover",
+            "title": "Where does a story begin?",
+            "focus": "Perspective and reading conventions"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Test-clock paid subscription grants access",
+      "pass": true
+    },
+    {
+      "name": "Scheduled cancellation retains access",
+      "pass": true
+    },
+    {
+      "name": "Period-end cancellation revokes access",
+      "pass": true,
+      "detail": "canceled"
+    },
+    {
+      "name": "Failed initial payment never grants access",
+      "pass": true,
+      "detail": "incomplete"
+    },
+    {
+      "name": "Portal cancellation retains paid access through period end",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "email": "sandbox@example.com",
+        "active": true,
+        "hasBillingAccount": true,
+        "cancelsAtPeriodEnd": true,
+        "cancellationAt": 1798595286,
+        "guides": [
+          {
+            "id": "wet-street",
+            "title": "What changed between the two moments?",
+            "focus": "Continuity and hidden purpose"
+          },
+          {
+            "id": "finish-line",
+            "title": "Who was actually faster?",
+            "focus": "Comparing the right measurement"
+          },
+          {
+            "id": "quiet-bid",
+            "title": "A bid without a word",
+            "focus": "Recognizing an assumed rule"
+          },
+          {
+            "id": "back-cover",
+            "title": "Where does a story begin?",
+            "focus": "Perspective and reading conventions"
+          }
+        ]
+      }
+    }
+  ],
+  "objects": {
+    "product": "prod_VilDVLMejChL9p",
+    "price": "price_1UhJgqDrM2tCG6RDxOcGRDCF",
+    "checkout": "cs_test_a0MGJQixGTNdRAF6sdvX2qDwMtpnaOhdH8ylcBhLt0mZUif9ROWnkaoGFq",
+    "customer": "cus_VilDxDOI4FNwd7",
+    "clock": "clock_1UhJjEDrM2tCG6RDwPwntEGT",
+    "clockCustomer": "cus_VilFaqcEMwcHuh",
+    "clockSubscription": "sub_1UhJjFDrM2tCG6RDFBLOLil0",
+    "declineCustomer": "cus_VilFsb9vaUGlCJ",
+    "declineSubscription": "sub_1UhJjNDrM2tCG6RD1nbgGiLI"
+  },
+  "lastError": {
+    "message": "You already have an active membership. Manage it from your account."
+  },
+  "summary": {
+    "latestChecks": 13,
+    "passed": 13,
+    "failed": 0,
+    "scope": "Real Stripe sandbox with actual app handler; authentication and database binding supplied by isolated in-memory fixtures."
+  }
+}

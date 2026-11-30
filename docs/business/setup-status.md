@@ -25,11 +25,21 @@
 - Sender: Lateral Puzzle <puzzles@send.blakemakesthings.com>. SMTP smtp.resend.com:465, username resend. Supabase showed Successfully updated settings and stored password hidden.
 - Site URL and exact redirect allowlist: https://lateral-puzzle.vercel.app/account.
 - Owner approved transfer of the project's existing server secret to Vercel Production only. SUPABASE_SECRET_KEY saved as Sensitive; UI confirmed success. New deployment required.
-- SMTP test: Supabase sent owner invitation to blakejdanielson@gmail.com; Resend marked delivered (email ID 01a22a0f-8cba-7c3e-b864-a9dac4297c62). Completed browser sign-in still needs verification.
+- SMTP test: Supabase sent owner invitation to blakejdanielson@gmail.com; Resend marked delivered (email ID 01a22a0f-8cba-7c3e-b864-a9dac4297c62). Completed browser sign-in verified: production /account displayed the owner email and “You have a free account.” Refresh membership also succeeded.
 - AUTH_ENABLED=true configured for Production after successful delivery check; account page remains unlisted/noindex. PAYMENTS_ENABLED remains absent/false.
 
 ## Remaining
-1. Account implementation deployed from a73d957. Verify next deployment picks up AUTH_ENABLED and complete browser sign-in test. Keep PAYMENTS_ENABLED off until billing checks pass.
-2. Test email sign-in and owner-only progress access. Validate subscription creation/cancellation and access with sandbox credentials; Stripe review must clear before live paid enrollment.
+1. Production deployment 593329c is READY, AUTH_ENABLED=true and checkoutEnabled=false verified. Owner email-link sign-in and authenticated membership status succeeded. Keep PAYMENTS_ENABLED off until billing checks pass.
+2. Test owner-only progress access. Sandbox checkout, guide access, duplicate protection, portal cancellation, simulated expiry and failed initial payment passed. Stripe review and live restricted-key compatibility still need verification before paid enrollment.
 3. Publish accurate privacy/terms before public paid enrollment; confirm support and data deletion workflow.
 4. Confirm approved public mailing address for business outreach. No messages sent, no customers or revenue claimed.
+
+## Stripe sandbox verification — November 29, 2026 (America/Phoenix)
+- Isolated account acct_1UhH8XDrM2tCG6RD. Existing test key used only in loopback runner memory with explicit owner approval; no key committed or transferred to production.
+- Real hosted Checkout completed with Stripe test card; $9 simulated monthly subscription. Actual account handler recognized payment, served a member guide, rejected free access and blocked duplicate purchase.
+- Customer portal cancelled the test subscription at period end. Access remained available and cancellation status now reflects Stripe's cancel_at timestamp.
+- Separate test clock advanced past a cancelled subscription's billing period: status canceled, access denied. Failed initial-payment fixture was incomplete and did not grant access; fixture then cancelled.
+- Fixed checkout create parameter removed by current Stripe API: payment_method_types -> allowed_payment_method_types. Added cancellation timestamp response and UI display.
+- Sandbox default portal had a cancellation survey enabled; live configuration previously has it disabled. Testing did not alter the live portal.
+- Test account mappings and identity are isolated in-memory fixtures. This verifies Stripe behavior through app handlers, not production Supabase mapping writes or production restricted-key permissions. Live payments remain disabled.
+- Raw results preserve the earlier cancellation-status failure followed by its successful retest. See stripe-sandbox-results.json; latest result per named check is authoritative.

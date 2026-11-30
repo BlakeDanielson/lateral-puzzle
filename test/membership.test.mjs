@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {hasPaidAccess,requireUser,publicConfig,customerFor,checkoutFor} from '../lib/membership.mjs';
-import handler from '../api/account.js';
+import handler, {createAccountHandler} from '../api/account.js';
 const valid={status:'active',latest_invoice:{status:'paid'},items:{data:[{price:{id:'price_expected'},current_period_end:2000}]}};
 test('membership requires active, paid, unexpired matching price',()=>{
  assert.equal(hasPaidAccess(valid,'price_expected',1000),true);
@@ -41,6 +41,7 @@ test('delinquent subscriptions cannot create a second subscription',async()=>{
 test('checkout uses only server-provided user customer price and fixed return URL',async()=>{
  let payload,options;const stripe={subscriptions:{list:async()=>({data:[]})},checkout:{sessions:{list:async()=>({data:[]}),create:async(p,o)=>{payload=p;options=o;return {url:'https://checkout.stripe.com/new'}}}}};
  await checkoutFor({id:'u1'},'cus1',stripe,'p');
+ assert.deepEqual(payload.allowed_payment_method_types,['card']);assert.equal('payment_method_types' in payload,false);
  assert.equal(payload.customer,'cus1');assert.equal(payload.client_reference_id,'u1');assert.equal(payload.line_items[0].price,'p');
  assert.equal(payload.success_url,'https://lateral-puzzle.vercel.app/account?checkout=complete');assert.equal(options.idempotencyKey.length,64);
 });
@@ -48,4 +49,12 @@ test('private guide endpoint rejects unauthenticated requests before returning c
  const req={method:'POST',headers:{host:'example.com',origin:'https://example.com'},body:{action:'guide',id:'wet-street'}};
  const res={setHeader(){},end(body){this.body=JSON.parse(body)}};
  await handler(req,res);assert.equal(res.statusCode,401);assert.equal(res.body.guide,undefined);
+});
+
+test('portal cancellation timestamp is reported even when legacy period-end flag is false',async()=>{
+ const sub={cancel_at_period_end:false,cancel_at:2000,items:{data:[{price:{id:'p'},current_period_end:2000}]}};
+ const h=createAccountHandler({requireUser:async()=>({id:'u',email:'qa@example.com'}),clients:()=>({db:{},stripe:{},priceId:'p'}),customerFor:async()=> 'cus',membershipFor:async()=>({active:true,subscription:sub})});
+ const req={method:'POST',headers:{host:'example.com',origin:'https://example.com'},body:{action:'status'},socket:{remoteAddress:'portal-regression'}};
+ const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
+ assert.equal(res.statusCode,200);assert.equal(res.body.cancelsAtPeriodEnd,true);assert.equal(res.body.cancellationAt,2000);
 });
