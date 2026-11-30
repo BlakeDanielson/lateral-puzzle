@@ -58,3 +58,10 @@ test('portal cancellation timestamp is reported even when legacy period-end flag
  const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
  assert.equal(res.statusCode,200);assert.equal(res.body.cancelsAtPeriodEnd,true);assert.equal(res.body.cancellationAt,2000);
 });
+
+test('billing diagnostics deny ordinary users before reading Stripe',async()=>{
+ let reads=0;const h=createAccountHandler({requireUser:async()=>({id:'ordinary'}),clients:()=>{reads++;throw Error('must not read')}});
+ const req={method:'POST',headers:{host:'example.com',origin:'https://example.com'},body:{action:'billing-check'},socket:{remoteAddress:'billing-denial'}};
+ const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
+ assert.equal(res.statusCode,403);assert.equal(reads,0);
+});

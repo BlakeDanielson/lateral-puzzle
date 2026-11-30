@@ -1,5 +1,6 @@
 import {send,bodyOf,checkRequest,failure,limitAi} from '../lib/http.mjs';
 import {GameError} from '../lib/game-service.mjs';
+import {isBillingAdmin,billingReadiness} from '../lib/billing-readiness.mjs';
 import * as membership from '../lib/membership.mjs';
 import {sessionGuides} from '../data/session-guides.mjs';
 export function createAccountHandler(overrides={}) {
@@ -9,8 +10,12 @@ export function createAccountHandler(overrides={}) {
   if(req.method==='GET')return send(res,200,publicConfig());
   checkRequest(req); limitAi(req);
   const input=await bodyOf(req);
-  if(!['status','checkout','portal','guide'].includes(input?.action))throw new GameError(400,'Unknown account action.');
+  if(!['status','checkout','portal','guide','billing-check'].includes(input?.action))throw new GameError(400,'Unknown account action.');
   const user=await requireUser(req);
+  if(input.action==='billing-check'){
+   if(!isBillingAdmin(user))throw new GameError(403,'This check is available only to the account owner.');
+   const {stripe}=clients();return send(res,200,await billingReadiness(stripe));
+  }
   if(input.action==='checkout' && !publicConfig().checkoutEnabled)throw new GameError(503,'Paid enrollment is not open yet. Your account and free samples remain available.');
   const {db,stripe,priceId}=clients();
   const customer=await customerFor(user,db,stripe,input.action==='checkout');
@@ -27,7 +32,7 @@ export function createAccountHandler(overrides={}) {
    if(!guide)throw new GameError(404,'Guide not found.');
    return send(res,200,{guide});
   }
-  return send(res,200,{email:user.email,active:membership.active,hasBillingAccount:Boolean(customer),
+  return send(res,200,{email:user.email,canCheckBilling:isBillingAdmin(user),active:membership.active,hasBillingAccount:Boolean(customer),
    cancelsAtPeriodEnd:membership.subscription?.cancel_at_period_end===true || (Number.isFinite(membership.subscription?.cancel_at) && membership.subscription.items.data.some(item=>item.price.id===priceId && item.current_period_end===membership.subscription.cancel_at)),
    cancellationAt:membership.subscription?.cancel_at || null,
    guides:membership.active?sessionGuides.map(({id,title,focus})=>({id,title,focus})):[]});
