@@ -5,6 +5,11 @@ import puzzleHandler from "./api/puzzles.js";
 import playHandler from "./api/play.js";
 import { send } from "./lib/http.mjs";
 const files = {
+  "/facilitators.css": "facilitators.css",
+  "/for-facilitators": "for-facilitators.html",
+  "/session-empty-parcel": "session-empty-parcel.html",
+  "/session-airlock": "session-airlock.html",
+  "/session-safe-crash": "session-safe-crash.html",
   "/": "index.html",
   "/game.css": "game.css",
   "/game.js": "game.js",

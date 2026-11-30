@@ -19,6 +19,22 @@
     {
       "source": "/classic",
       "destination": "/classic.html"
+    },
+    {
+      "source": "/for-facilitators",
+      "destination": "/for-facilitators.html"
+    },
+    {
+      "source": "/session-empty-parcel",
+      "destination": "/session-empty-parcel.html"
+    },
+    {
+      "source": "/session-airlock",
+      "destination": "/session-airlock.html"
+    },
+    {
+      "source": "/session-safe-crash",
+      "destination": "/session-safe-crash.html"
     }
   ],
   "headers": [
