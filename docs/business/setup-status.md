@@ -56,3 +56,11 @@
 - Diagnostic access is restricted server-side to the configured owner user ID. Results contain pass/fail labels only, not customer records or credentials. All 22 local tests passed before deployment, including unauthorized-access denial and sanitized output.
 - No live checkout, customer, charge or subscription was created. Write permissions and production customer mapping are not validated by these read checks. Paid enrollment remains disabled.
 - Next launch work: verify live customer/checkout/portal creation without a payment, finalize paid offer/refund terms, then complete the paid-enrollment release checklist.
+
+## Production write verification and paid release — November 29, 2026
+- Deployment 5a80b92 READY. Owner-only live probe passed customer mapping, checkout creation, $9 USD live price, checkout expiration, portal creation and absence of subscriptions.
+- Browser opened the actual live billing portal and returned to the account. No payment method, invoice history or subscription was present. No payment submitted; the live owner billing mapping now exists intentionally.
+- Portal sessions now specify the verified configuration instead of relying on Stripe defaults.
+- Paid release includes clear $9 monthly renewal, cancellation online, seven-day refund requests for any charge, and four guides on each calendar month's first day. December's four guides are authored and scheduled for December 1 at midnight Phoenix.
+- Next content obligation: prepare January 1, 2027's four-guide release. Blake owns fulfillment and support between agent sessions. No scheduled agent task was created or assumed.
+- Local validation includes release-boundary tests and terms acknowledgement before billing writes. Payment completion itself remains sandbox-tested only; live testing did not move money.

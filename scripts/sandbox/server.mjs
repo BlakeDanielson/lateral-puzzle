@@ -25,12 +25,12 @@ async function configure(key){
  const price=await stripe.prices.create({product:product.id,currency:'usd',unit_amount:900,recurring:{interval:'month'}});
  if(price.livemode)throw Error('Refusing a live price.');priceId=price.id;report.objects.product=product.id;report.objects.price=price.id;
  }
- handler=createAccountHandler({onError:e=>{report.lastError={type:e.type,code:e.code,param:e.param,message:String(e.message).replace(/(?:sk|rk)_(?:test|live)_[A-Za-z0-9]+/g,'[REDACTED]')};},publicConfig:()=>({authEnabled:true,checkoutEnabled:true}),requireUser:async()=>user,clients:()=>({stripe,priceId,db}),SITE_URL:origin,checkoutFor:(u,c,s,p)=>checkoutFor(u,c,s,p,origin)});
+ handler=createAccountHandler({onError:e=>{report.lastError={type:e.type,code:e.code,param:e.param,message:String(e.message).replace(/(?:sk|rk)_(?:test|live)_[A-Za-z0-9]+/g,'[REDACTED]')};},publicConfig:()=>({authEnabled:true,checkoutEnabled:true}),requireUser:async()=>user,clients:()=>({stripe,priceId,db}),SITE_URL:origin,PORTAL_CONFIGURATION:undefined,checkoutFor:(u,c,s,p)=>checkoutFor(u,c,s,p,origin)});
  if(binding)return {resumed:true,customer:binding.stripe_customer_id};
  await record('Sandbox account verified',true,account.id);
  const free=await call('guide',{id:'wet-street'});await record('Free account cannot load paid guide',free.status===403,free.status);
- const first=await call('checkout');if(first.status!==200)throw Error(first.error);
- const second=await call('checkout');await record('Repeated checkout reuses session',first.url===second.url);
+ const first=await call('checkout',{termsAccepted:true});if(first.status!==200)throw Error(first.error);
+ const second=await call('checkout',{termsAccepted:true});await record('Repeated checkout reuses session',first.url===second.url);
  const list=await stripe.checkout.sessions.list({customer:binding.stripe_customer_id,status:'open',limit:10});
  const session=list.data.find(s=>s.url===first.url);report.objects.checkout=session.id;report.objects.customer=binding.stripe_customer_id;
  await record('Checkout is test mode with correct price and user',session.livemode===false && session.client_reference_id===user.id && session.metadata.price_id===priceId);
@@ -39,7 +39,7 @@ async function configure(key){
 async function verifyPaid(){
  const state=await call('status');await record('Paid membership recognized by account handler',state.active===true,state.status);
  const guide=await call('guide',{id:'wet-street'});await record('Paid account can retrieve guide',guide.status===200&&guide.guide?.id==='wet-street');
- const duplicate=await call('checkout');await record('Active subscription blocks duplicate purchase',duplicate.status===409,duplicate.status);
+ const duplicate=await call('checkout',{termsAccepted:true});await record('Active subscription blocks duplicate purchase',duplicate.status===409,duplicate.status);
  if(!state.active)throw Error('Complete sandbox checkout first.');
  const portal=await call('portal');if(portal.status!==200)throw Error(portal.error);await record('App billing portal session created',true);return {portalUrl:portal.url};
 }

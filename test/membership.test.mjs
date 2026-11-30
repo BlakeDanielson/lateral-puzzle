@@ -65,3 +65,10 @@ test('billing diagnostics deny ordinary users before reading Stripe',async()=>{
  const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
  assert.equal(res.statusCode,403);assert.equal(reads,0);
 });
+
+test('checkout requires terms confirmation before creating a billing record',async()=>{
+ let calls=0;const h=createAccountHandler({requireUser:async()=>({id:'ordinary'}),publicConfig:()=>({checkoutEnabled:true}),clients:()=>{calls++;throw Error('must not create')}});
+ const req={method:'POST',headers:{host:'example.com',origin:'https://example.com'},body:{action:'checkout'},socket:{remoteAddress:'terms-denial'}};
+ const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
+ assert.equal(res.statusCode,400);assert.equal(calls,0);
+});

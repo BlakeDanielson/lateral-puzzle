@@ -19,7 +19,7 @@ async function refresh(){
  $('email-display').textContent=session.user.email;
  $('subscribe').disabled=!config.checkoutEnabled;
  $('enrollment-note').textContent=config.checkoutEnabled?'$9 USD each month. Renews until cancelled.':'Paid enrollment is not open yet.';
- try{const state=await api('status');$('owner-checks').hidden=!state.canCheckBilling;$('subscribe').hidden=state.active;$('manage').hidden=!state.hasBillingAccount;
+ try{const state=await api('status');$('owner-checks').hidden=!state.canCheckBilling;$('subscribe').hidden=state.active;$('purchase-terms').hidden=state.active;$('manage').hidden=!state.hasBillingAccount;
  message(state.active?(state.cancellationAt?`Your membership ends on ${new Date(state.cancellationAt*1000).toLocaleDateString()}. It will not renew.`:state.cancelsAtPeriodEnd?'Your membership is active until the current billing period ends. It will not renew.':'Your membership is active.'):'You have a free account.');
  $('guides').replaceChildren();for(const guide of state.guides){const row=document.createElement('article');row.append(textNode('h3',guide.title),textNode('p',guide.focus));const button=textNode('button','Open facilitator guide');button.className='button';button.onclick=()=>run(button,async()=>showGuide((await api('guide',{id:guide.id})).guide));row.append(button);$('guides').append(row);}
  }catch(e){message(e.message);}
@@ -53,7 +53,7 @@ async function init(){
  $('signin-button').disabled=!config.authEnabled;
  $('signin-form').onsubmit=e=>{e.preventDefault();run($('signin-button'),async()=>{if(!config.authEnabled)throw Error('Sign-in is opening soon.');const {error}=await client.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:location.origin+'/account',data:{adult_facilitator:true}}});if(error)throw error;message('Check your email and open the sign-in link in this browser.');});};
  $('signout').onclick=()=>run($('signout'),async()=>{const {error}=await client.auth.signOut();if(error)throw error;await refresh();});
- $('subscribe').onclick=()=>run($('subscribe'),async()=>{const r=await api('checkout');if(new URL(r.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination.');location.assign(r.url);});
+ $('subscribe').onclick=()=>run($('subscribe'),async()=>{if(!$('accept-terms').checked)throw Error('Please review and confirm the membership terms first.');const r=await api('checkout',{termsAccepted:true});if(new URL(r.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination.');location.assign(r.url);});
  $('manage').onclick=()=>run($('manage'),async()=>{const r=await api('portal');if(new URL(r.url).hostname!=='billing.stripe.com')throw Error('Invalid billing destination.');location.assign(r.url);});
  $('billing-check').onclick=()=>run($('billing-check'),async()=>{const result=await api('billing-check');$('billing-check-result').textContent=result.checks.map(c=>`${c.ok?'PASS':'FAIL'}: ${c.name}${c.error?' — '+c.error:''}`).join('\n')+'\n'+result.scope;});
  $('billing-write-check').onclick=()=>run($('billing-write-check'),async()=>{const result=await api('billing-write-check');$('billing-check-result').textContent=result.checks.map(c=>`${c.ok?'PASS':'FAIL'}: ${c.name}${c.error?' — '+c.error:''}`).join('\n')+'\n'+result.scope;});

@@ -13,4 +13,8 @@ Contact: blakejdanielson@gmail.com. No response-time guarantee is advertised.
 Record case ID, adult facilitator role, approximate duration, problem and desired correction. Do not solicit student names, school records or contact details. Use canonical facts to review disputed AI verdicts. Track first-session and second-session use without claiming educational outcomes.
 
 ## Billing support
-Paid enrollment remains closed. Once open, cancellation should be available in the signed-in Stripe portal. Verify changes in Stripe; never use a success URL as proof of payment. Refund policy must be finalized before enrollment; do not promise a policy that has not been approved and published.
+Membership: $9 USD/month, four starter guides and four additional session guides on the first calendar day of each month by 11:59 p.m. America/Phoenix. December 1 release is scheduled in code. January 1, 2027 pack must be prepared and tested before that date; do not assume an agent will keep working between chats. Blake owns ongoing fulfillment and support.
+
+Refund requests within seven days of any charge receive a full refund of that charge and stop future renewal. Verify the registered email and exact Stripe charge. Resolve cancellation, then issue the refund through Stripe with the owner's required confirmation for moving funds. Verify both Stripe statuses before replying. Access should end once the latest paid invoice becomes refunded; the current entitlement implementation requires explicit cancellation immediately when refunding, because invoice status alone is not a refund signal. Never promise that merely clicking refund cancels the subscription.
+
+For duplicate charges, missed releases or applicable consumer rights, review separately even outside seven days. Honor the original timestamp of cancellation emails if the portal fails. No support response-time guarantee is published.
