@@ -33,7 +33,7 @@ export function createAccountHandler(overrides={}) {
    if(!guide)throw new GameError(404,'Guide not found.');
    return send(res,200,{guide});
   }
-  return send(res,200,{email:user.email,canCheckBilling:isBillingAdmin(user),active:membership.active,hasBillingAccount:Boolean(customer),
+  return send(res,200,{email:user.email,canCheckBilling:isBillingAdmin(user),active:membership.active,billingState:membership.billingState || (membership.active?'active':'free'),purchaseBlocked:membership.purchaseBlocked===true,periodEnd:membership.subscription?.items.data.find(item=>item.price.id===priceId)?.current_period_end || null,hasBillingAccount:Boolean(customer),
    cancelsAtPeriodEnd:membership.subscription?.cancel_at_period_end===true || (Number.isFinite(membership.subscription?.cancel_at) && membership.subscription.items.data.some(item=>item.price.id===priceId && item.current_period_end===membership.subscription.cancel_at)),
    cancellationAt:membership.subscription?.cancel_at || null,
    guides:membership.active?availableGuides().map(({id,title,focus})=>({id,title,focus})):[]});

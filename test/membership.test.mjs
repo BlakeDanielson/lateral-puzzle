@@ -72,3 +72,18 @@ test('checkout requires terms confirmation before creating a billing record',asy
  const res={setHeader(){},end(body){this.body=JSON.parse(body)}};await h(req,res);
  assert.equal(res.statusCode,400);assert.equal(calls,0);
 });
+
+test('failed and pending subscriptions remain visible and block a new purchase',async()=>{
+ const {membershipFor}=await import('../lib/membership.mjs');
+ for(const status of ['past_due','unpaid','incomplete','paused','trialing','active']){
+  const state=await membershipFor('cus',{subscriptions:{list:async()=>({data:[{status,latest_invoice:{status:'open'}}]})}},'p');
+  assert.equal(state.active,false);assert.equal(state.purchaseBlocked,true);assert.equal(state.billingState,status==='active'?'payment_pending':status);
+ }
+ const ended=await membershipFor('cus',{subscriptions:{list:async()=>({data:[{status:'canceled'}]})}},'p');
+ assert.equal(ended.billingState,'ended');assert.equal(ended.purchaseBlocked,false);
+});
+test('expired checkout creates a different retry key within the same hour',async()=>{
+ let expiredId='cs_expired_one';const keys=[];
+ const stripe={subscriptions:{list:async()=>({data:[]})},checkout:{sessions:{list:async({status})=>({data:status==='expired'?[{id:expiredId}]:[]}),create:async(p,o)=>{keys.push(o.idempotencyKey);return {url:'https://checkout.stripe.com/new'};}}}};
+ await checkoutFor({id:'u'},'cus',stripe,'p');expiredId='cs_expired_two';await checkoutFor({id:'u'},'cus',stripe,'p');assert.notEqual(keys[0],keys[1]);
+});

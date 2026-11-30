@@ -6,6 +6,12 @@ import accountHandler from "./api/account.js";
 import playHandler from "./api/play.js";
 import { send } from "./lib/http.mjs";
 const files = {
+  "/pricing":"pricing.html",
+  "/how-it-works":"how-it-works.html",
+  "/about":"about.html",
+  "/favicon.svg":"favicon.svg",
+  "/robots.txt":"robots.txt",
+  "/sitemap.xml":"sitemap.xml",
   "/privacy": "privacy.html",
   "/terms": "terms.html",
   "/support": "support.html",
@@ -35,14 +41,14 @@ http
       if (path === "/api/account") return await accountHandler(req,res);
       if (path === "/api/puzzles") return puzzleHandler(req, res);
       if (path === "/api/play") return await playHandler(req, res);
-      if (req.method !== "GET" || !files[path])
-        return send(res, 404, { error: "Not found." });
-      const name = files[path];
+      if (req.method !== "GET") return send(res, 405, {error:"Use GET."});
+      const notFound=!files[path];
+      const name = files[path] || "404.html";
       const data = await readFile(
         fileURLToPath(new URL(`./public/${name}`, import.meta.url)),
       );
-      res.writeHead(200, {
-        "Content-Type": name.endsWith(".css")
+      res.writeHead(notFound?404:200, {
+        "Content-Type": name.endsWith(".svg")?"image/svg+xml":name.endsWith(".xml")?"application/xml":name.endsWith(".txt")?"text/plain":name.endsWith(".css")
           ? "text/css"
           : name.endsWith(".js")
             ? "text/javascript"

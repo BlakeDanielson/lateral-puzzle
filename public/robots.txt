@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /account
+Disallow: /mockups
+Disallow: /classic
+Sitemap: https://lateral-puzzle.vercel.app/sitemap.xml

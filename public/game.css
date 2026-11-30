@@ -732,3 +732,8 @@ dialog p {
     scroll-behavior: auto;
   }
 }
+
+/* Customer help must remain reachable on narrow screens. */
+.actual-game .page-footer{flex-wrap:wrap}
+.actual-game .page-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.actual-game .page-footer nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}

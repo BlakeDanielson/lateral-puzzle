@@ -1,3 +1,4 @@
+import {membershipMessage,checkoutNotice} from './account-messages.mjs';
 import {createClient} from '@supabase/supabase-js';
 import {cleanProgress} from '../public/game-state.js';
 const $=id=>document.getElementById(id);
@@ -13,18 +14,30 @@ async function run(button,fn){button.disabled=true;try{await fn();}catch(e){mess
 function textNode(tag,text){const el=document.createElement(tag);el.textContent=text;return el;}
 async function refresh(){
  const {data,error}=await client.auth.getSession();if(error)throw error;
- $('guides').replaceChildren();$('guide').replaceChildren();$('guide').hidden=true;$('owner-checks').hidden=true;
- session=data.session;$('signed-out').hidden=Boolean(session);$('signed-in').hidden=!session;
- if(!session){$('guides').replaceChildren();$('guide').replaceChildren();message(config.authEnabled?'Sign in with your email. No password to remember.':'Account signup is opening soon. The free sessions are available now.');return;}
+ $('guides').replaceChildren();$('guide').replaceChildren();$('guide').hidden=true;$('owner-checks').hidden=true;$('member-help').hidden=true;
+ session=data.session;if(!session){$('accept-terms').checked=false;}$('signed-out').hidden=Boolean(session);$('signed-in').hidden=!session;
+ if(!session){$('guides').replaceChildren();$('guide').replaceChildren();message(config.authEnabled?(new URLSearchParams(location.hash.slice(1)).has('error')?'That sign-in link could not be used. Request a new link below and open it in this browser.':'Sign in with your email. No password to remember.'):'Account signup is opening soon. The free sessions are available now.');return;}
  $('email-display').textContent=session.user.email;
- $('subscribe').disabled=!config.checkoutEnabled;
+ $('subscribe').disabled=true;$('checkout-notice').hidden=true;
  $('enrollment-note').textContent=config.checkoutEnabled?'$9 USD each month. Renews until cancelled.':'Paid enrollment is not open yet.';
- try{const state=await api('status');$('owner-checks').hidden=!state.canCheckBilling;$('subscribe').hidden=state.active;$('purchase-terms').hidden=state.active;$('manage').hidden=!state.hasBillingAccount;
- message(state.active?(state.cancellationAt?`Your membership ends on ${new Date(state.cancellationAt*1000).toLocaleDateString()}. It will not renew.`:state.cancelsAtPeriodEnd?'Your membership is active until the current billing period ends. It will not renew.':'Your membership is active.'):'You have a free account.');
+ try{const state=await api('status');$('owner-checks').hidden=!state.canCheckBilling;$('subscribe').hidden=state.active || state.purchaseBlocked;$('subscribe').disabled=!config.checkoutEnabled;$('purchase-terms').hidden=state.active || state.purchaseBlocked;$('manage').hidden=!state.hasBillingAccount;
+ message(membershipMessage(state));
+ const notice=checkoutNotice(state,new URLSearchParams(location.search).get('checkout'));$('checkout-notice').textContent=notice;$('checkout-notice').hidden=!notice;
+ $('member-help').hidden=!state.active;
  $('guides').replaceChildren();for(const guide of state.guides){const row=document.createElement('article');row.append(textNode('h3',guide.title),textNode('p',guide.focus));const button=textNode('button','Open facilitator guide');button.className='button';button.onclick=()=>run(button,async()=>showGuide((await api('guide',{id:guide.id})).guide));row.append(button);$('guides').append(row);}
  }catch(e){message(e.message);}
 }
-function showGuide(g){const box=$('guide');box.replaceChildren(textNode('h2',g.title),textNode('p',g.note));for(const [title,body] of [['Run the session',g.run],['Read aloud',g.premise],['Explanation — spoilers',g.solution],['Extension',g.extension]])box.append(textNode('h3',title),textNode('p',body));for(const [title,items] of [['Canonical facts',g.facts],['Gradual hints',g.hints],['Reflect together',g.reflection]]){box.append(textNode('h3',title));const list=document.createElement('ol');for(const item of items)list.append(textNode('li',item));box.append(list);}box.hidden=false;box.scrollIntoView({behavior:'instant'});}
+function showGuide(g){
+ const box=$('guide');const title=textNode('h2',g.title);title.tabIndex=-1;
+ box.replaceChildren(title,textNode('p',g.note));
+ const actions=document.createElement('div');actions.className='guide-actions';
+ const play=textNode('a','Open this puzzle in a new tab');play.className='button';play.href='/?theme=desk&puzzle='+encodeURIComponent(g.id);play.target='_blank';play.rel='noopener';
+ const print=textNode('button','Print / save as PDF');print.className='button secondary';print.onclick=()=>window.print();
+ actions.append(play,print);box.append(actions,textNode('p','Read this guide privately: it contains spoilers. Share the puzzle tab with your group.'));
+ for(const [heading,body] of [['Run the session',g.run],['Read aloud',g.premise],['Explanation — spoilers',g.solution],['Extension',g.extension]])box.append(textNode('h3',heading),textNode('p',body));
+ for(const [heading,items] of [['Canonical facts',g.facts],['Gradual hints',g.hints],['Reflect together',g.reflection]]){if(!items?.length)continue;box.append(textNode('h3',heading));const list=document.createElement('ol');for(const item of items)list.append(textNode('li',item));box.append(list);}
+ box.hidden=false;title.focus();box.scrollIntoView({behavior:'instant'});
+}
 async function importProgress(){
  const raw=localStorage.getItem('lateral-v1');const progress=cleanProgress(JSON.parse(raw||'{}'));
  const {data,error}=await client.from('puzzle_progress').select('puzzle_id').eq('user_id',session.user.id);if(error)throw error;
