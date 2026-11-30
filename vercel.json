@@ -2,13 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "buildCommand": "npm test",
+  "buildCommand": "npm run build",
   "functions": {
     "api/play.js": {
       "maxDuration": 30
     },
     "api/puzzles.js": {
       "maxDuration": 10
+    },
+    "api/account.js": {
+      "maxDuration": 30
     }
   },
   "rewrites": [
@@ -35,6 +38,10 @@
     {
       "source": "/session-safe-crash",
       "destination": "/session-safe-crash.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/account.html"
     }
   ],
   "headers": [
@@ -51,7 +58,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'"
+          "value": "default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://fnsbgtemfbpdzhikxwed.supabase.co; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'"
         }
       ]
     }

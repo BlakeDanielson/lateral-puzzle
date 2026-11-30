@@ -4,7 +4,7 @@ A yes/no lateral-thinking puzzle game with 50 scenarios, an OpenAI host, and two
 
 ## Play and develop
 
-Requires Node.js 22+. No application dependencies or database are needed.
+Requires Node.js 22+. The puzzle catalog needs no database; optional adult accounts use Supabase and subscriptions use Stripe.
 
 ```sh
 npm install
@@ -30,7 +30,7 @@ The library includes fresh game-specific wording of familiar mechanisms and newl
 
 ## Vercel
 
-The project uses static files in `public/` and Node serverless functions in `api/`. `vercel.json` configures the root page, headers, and function durations. The build runs the tests. No build-generated browser bundle contains the private puzzle data.
+The project uses static files in `public/` and Node serverless functions in `api/`. `vercel.json` configures the root page, headers, and function durations. The build runs the tests and bundles the account client with esbuild. No build-generated browser bundle contains the private puzzle data.
 
 Set these variables in the Vercel project, for Production and Preview:
 
@@ -45,7 +45,7 @@ Changes to environment variables require a new deployment. The local development
 npm test
 ```
 
-Tests cover catalog structure and unique IDs, spoiler-free public payloads, saved-progress migration, library filters, conversation context, request validation, hint/reveal behavior, and rejection of unexpected model prose.
+Tests also cover verified authentication, paid membership checks, customer ownership, checkout reuse, and unauthenticated guide rejection. Tests cover catalog structure and unique IDs, spoiler-free public payloads, saved-progress migration, library filters, conversation context, request validation, hint/reveal behavior, and rejection of unexpected model prose.
 
 `scripts/evaluate-host.mjs` performs optional paid API smoke tests. See `design/model-evaluation.json` for the initial 12-case model comparison, not a full accuracy benchmark. API costs include any reasoning tokens.
 
@@ -56,3 +56,13 @@ Progress is stored in this browser's local storage. It is not account-based or s
 The host gets canonical facts plus the last six question/answer pairs for follow-ups. It returns only an allowed verdict; hints and explicit reveals are deterministic. Alternative explanations may exist, and AI judgments can be wrong.
 
 Question length is capped at 600 characters. AI calls have a timeout, an output-token cap, and a best-effort per-IP limiter (15/minute per server instance). That limiter is not distributed across Vercel instances and is not a hard spend cap. Set provider spend controls for a public launch; durable rate limiting can be added later without changing puzzle storage.
+
+## Facilitator account rollout
+
+`/account` supports email-link login, explicit saved-progress import/restore, and server-verified paid guide access. It is initially unlisted and enrollment defaults closed. This is not automatic progress sync. The game and three sample sessions remain free.
+
+Production server variables: `SUPABASE_SECRET_KEY` and `STRIPE_SECRET_KEY` (Sensitive, server only), plus optional `STRIPE_PRICE_ID`. Never put these in a public-prefixed variable. The Supabase publishable key and URL are intentionally public; RLS isolates user progress, and billing mappings have no client grants.
+
+Set `AUTH_ENABLED=true` only after SMTP and sign-in checks. Set `PAYMENTS_ENABLED=true` only after billing tests and Stripe activation. Use a separate sandbox environment for payment tests. Live Stripe access checks run for each protected request; a success redirect never grants access. Billing outages fail closed. No webhook is required for the current on-demand access check.
+
+See `docs/business/setup-status.md` for current launch prerequisites. Public account rollout and billing end-to-end checks remain incomplete.

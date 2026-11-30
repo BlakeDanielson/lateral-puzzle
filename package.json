@@ -3,12 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.mjs",
+    "start": "node scripts/build.mjs && node --env-file-if-exists=.env server.mjs",
     "test": "node --test",
-    "build": "npm test"
+    "build": "npm test && node scripts/build.mjs"
   },
   "engines": {
     "node": "22.x"
   },
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.2",
+    "stripe": "23.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }
