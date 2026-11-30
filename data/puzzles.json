@@ -1,0 +1,1221 @@
+[
+  {
+    "id": "elevator",
+    "title": "The last ten floors",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "elevator",
+    "premise": "Every evening, a woman takes the elevator to the tenth floor, then walks up ten flights to her apartment. On rainy days, she takes the elevator all the way to the twentieth. Why?",
+    "solution": "She is too short to reach the twentieth-floor button. She can reach the tenth-floor button, so she walks the rest. On rainy days, she uses her umbrella to press the higher button.",
+    "hints": [
+      "The elevator works perfectly. Something changes about what she brings home.",
+      "Think about the buttons, rather than the floors.",
+      "What could an umbrella help her reach?"
+    ],
+    "criteria": [["short", "height", "reach"], ["button"], ["umbrella"]],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "facts": [
+      "The elevator works normally.",
+      "She can reach the tenth-floor button but cannot reach the twentieth-floor button without help.",
+      "She carries an umbrella on rainy days.",
+      "She lives on the twentieth floor."
+    ],
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "photograph",
+    "title": "A perfectly still subject",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "camera",
+    "premise": "A photographer takes a portrait of someone who has been dead for over a hundred years. The subject is right in front of her. She takes the photo today, without any tricks or editing. How?",
+    "solution": "She is photographing a statue of the person. The statue is in front of her, not the actual person.",
+    "hints": [
+      "A portrait does not have to show a living human.",
+      "The person and the thing in front of the camera are not the same.",
+      "Her subject might be made of marble."
+    ],
+    "criteria": [["statue", "sculpture", "wax figure"]],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "race",
+    "title": "The slowest wins",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "race",
+    "premise": "Two riders race their horses. The owner of the horse that finishes last wins a prize. Neither rider will move. A stranger says two words, and suddenly they both race toward the finish. What did the stranger say?",
+    "solution": "“Swap horses.” Each rider now rides the other person’s horse. Each wants the horse they are riding to finish first, so their own horse finishes last.",
+    "hints": [
+      "The prize goes to the owner of the last horse, not the last rider.",
+      "The riders can change something without changing the rules.",
+      "Who is sitting on whose horse?"
+    ],
+    "criteria": [["swap", "switch", "exchange"], ["horse"]],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "blackout",
+    "title": "Lights out. Book open.",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "book",
+    "premise": "A man is reading in a room at night. The power goes out, and the room becomes completely dark. He has no other light source, but keeps reading without difficulty. How?",
+    "solution": "He is reading Braille with his fingers. He does not need light to read.",
+    "hints": [
+      "He is reading a physical book.",
+      "Not all reading relies on sight.",
+      "The page has something he can feel."
+    ],
+    "criteria": [["braille"]],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "puddle",
+    "title": "The disappearing step",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "ice",
+    "premise": "A child puts a toy on a high shelf in an empty room. Hours later, the toy is still there, but the child can no longer reach it. Nothing has moved, and all that is on the floor is a puddle. What happened?",
+    "solution": "The child stood on a block of ice to reach the shelf. The ice melted, leaving a puddle and no step.",
+    "hints": [
+      "The child used something to get higher.",
+      "The puddle used to have a different shape.",
+      "Water can be solid, too."
+    ],
+    "criteria": [["ice"], ["stood", "stand", "step", "block"]],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "ticket",
+    "title": "A ticket to nowhere",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "ticket",
+    "premise": "A woman buys a train ticket every morning, but never boards a train. She walks through the station and goes straight to work. She is not collecting tickets. Why?",
+    "solution": "The station is a shortcut to her workplace, but the passage is behind the ticket barriers. She buys the cheapest ticket to pass through and save a longer walk.",
+    "hints": [
+      "The ticket gives her access to something besides the train.",
+      "The station has more than one exit.",
+      "Her route to work is shorter through the ticket barriers."
+    ],
+    "criteria": [
+      ["shortcut", "shorter", "cut through"],
+      ["barrier", "gate", "ticket"]
+    ],
+    "category": "Classic twists",
+    "contentKind": "Starter collection",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "wet-street",
+    "title": "Rain on a sunny day",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "rain",
+    "category": "Work & play",
+    "premise": "It rained this morning. By noon, the street is nearly dry. A crew immediately soaks it again, although they are not cleaning it, cooling it, or watering plants. Their boss is pleased. Why?",
+    "solution": "The crew is filming a scene that began while the street was wet. They wet the street again so the new shots match the earlier shots, even though filming continues after the rain has stopped.",
+    "facts": [
+      "The street is a film location.",
+      "The same scene is being filmed across several takes.",
+      "The wet appearance must stay consistent between shots.",
+      "The crew is not trying to make real rain fall."
+    ],
+    "hints": [
+      "The appearance of the street matters more than the water itself.",
+      "Something made earlier must match something being made now.",
+      "Think about a scene assembled from several camera shots."
+    ],
+    "criteria": [
+      ["film", "movie", "shoot", "camera"],
+      ["match", "continuity", "consistent", "same", "earlier"]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "empty-parcel",
+    "title": "Nothing to complain about",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "parcel",
+    "category": "Everyday oddities",
+    "premise": "A courier delivers a sealed parcel. Inside is an empty padded box. The recipient checks it carefully and is delighted: nothing is missing, and this is exactly what she ordered. What is going on?",
+    "solution": "She ordered a protective shipping box so she can send her own fragile item away. The empty padded box is the product, not packaging for a missing purchase.",
+    "facts": [
+      "The recipient paid for the padded shipping box itself.",
+      "She intends to put a fragile item she already owns into it.",
+      "It is not a prank, a gift, or an insurance claim."
+    ],
+    "hints": [
+      "What if nothing was ever meant to arrive inside the box?",
+      "The recipient still has something to put in it.",
+      "Packaging can be the thing you buy."
+    ],
+    "criteria": [
+      ["box", "packaging", "container"],
+      ["ordered", "bought", "shipping", "send", "pack"]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "airlock",
+    "title": "Locked in to get out",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "door",
+    "category": "Hidden context",
+    "premise": "A researcher wants to leave a building. She enters a small room and deliberately shuts the only open door, briefly locking herself in. This is the normal, safe way out. Why?",
+    "solution": "The small room is an interlocked airlock. Its outer door cannot open until the inner door is shut. She closes the inner door so the system can complete its cycle and unlock the outer door.",
+    "facts": [
+      "There are two doors in the small room.",
+      "Only one door may be open at a time.",
+      "The researcher is authorized to use the exit.",
+      "The building has a controlled environment, and the airlock is operating correctly.",
+      "She does not need to break anything or wait for rescue."
+    ],
+    "hints": [
+      "“The only open door” does not mean “the only door.”",
+      "Opening one door depends on closing another.",
+      "Some exits have an airlock between inside and outside."
+    ],
+    "criteria": [
+      ["airlock", "interlock", "two doors"],
+      ["close", "shut", "one at a time", "cannot open", "can open"]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "finish-line",
+    "title": "First across, second place",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "flag",
+    "category": "Work & play",
+    "premise": "Two cyclists ride the same course. One crosses the finish line before the other, but the second cyclist wins with a faster time. Neither breaks a rule or receives a penalty. How?",
+    "solution": "It is a time trial with staggered starts. The second cyclist started later and took less time to complete the course, even though the first cyclist crossed the line earlier.",
+    "facts": [
+      "They both complete the entire same course.",
+      "They start at different times.",
+      "The winner is decided by elapsed time, not by who crosses the line first."
+    ],
+    "hints": [
+      "A finishing time is only half of a duration.",
+      "Were they necessarily side by side at the start?",
+      "Think of a race against the clock."
+    ],
+    "criteria": [
+      [
+        "started later",
+        "start later",
+        "different times",
+        "staggered",
+        "time trial"
+      ]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "quiet-bid",
+    "title": "The quiet bidder",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "card",
+    "category": "Hidden context",
+    "premise": "At an in-person auction, a woman wins an item without speaking, raising her hand, or asking anyone to bid for her. She is not the only bidder, and she follows the rules. How does she bid?",
+    "solution": "It is a silent auction. She writes her bid on the item’s bidding sheet. Her written bid is the highest when bidding closes.",
+    "facts": [
+      "Bidders write amounts on a paper bid sheet beside the item.",
+      "Her written bid is the highest at closing.",
+      "She bids in person, not by phone or online."
+    ],
+    "hints": [
+      "The word “auction” does not require an auctioneer calling out prices.",
+      "Her offer leaves a visible record.",
+      "A pen can do the bidding."
+    ],
+    "criteria": [
+      ["silent auction", "writes", "written", "writing", "bid sheet"]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "back-cover",
+    "title": "Starting at the other end",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "book",
+    "category": "Hidden context",
+    "premise": "A woman picks up a new novel and begins at the end her English-speaking friend thinks is the back. She then turns pages from left to right. She is reading the story in its correct order. Why?",
+    "solution": "The novel is printed in a right-to-left language, such as Arabic or Hebrew. Its front cover is on the side her friend expects to be the back, and she turns the pages in the correct direction for that book.",
+    "facts": [
+      "She is reading the physical book in its normal printed sequence.",
+      "The novel is in a right-to-left language.",
+      "She is not starting with the ending of the story.",
+      "The exact language is not specified; Arabic or Hebrew are examples."
+    ],
+    "hints": [
+      "Her friend is making an assumption about what a book should look like.",
+      "The story is not being read backward.",
+      "Not every language is read from left to right."
+    ],
+    "criteria": [["right to left", "right-to-left", "arabic", "hebrew"]],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "small-roof",
+    "title": "A roof she can remove",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "house",
+    "category": "A matter of scale",
+    "premise": "A woman buys a beautifully furnished house. Before she puts anything inside, she lifts off its entire roof with her bare hands. Nothing breaks, and the seller designed it that way. What sort of house is it?",
+    "solution": "It is a dollhouse with a removable roof. Lifting off the roof lets her arrange miniature figures and furniture inside.",
+    "facts": [
+      "The house is a small physical model, not a full-size home.",
+      "The roof is designed to lift off.",
+      "No machinery, demolition, or superhuman strength is involved."
+    ],
+    "hints": [
+      "How big did you imagine the house to be?",
+      "It is furnished, but no adult could live inside.",
+      "The new residents might be dolls."
+    ],
+    "criteria": [["dollhouse", "doll house", "miniature", "model house"]],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "safe-crash",
+    "title": "A very successful crash",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "car",
+    "category": "Work & play",
+    "premise": "An engineer watches a new car hit a wall. The front crumples badly, and she declares the test a success. She was not testing the wall, and the car was not supposed to survive undamaged. What was she testing?",
+    "solution": "She was testing the car’s crash safety. Its crumple zone was supposed to deform and absorb the impact, protecting the passenger compartment and the crash-test dummy inside.",
+    "facts": [
+      "The collision is a planned crash test.",
+      "There is a test dummy in the car, not a human driver.",
+      "The passenger compartment stays intact in this test.",
+      "The front is designed to absorb energy through deformation."
+    ],
+    "hints": [
+      "An undamaged car is not the only possible definition of success.",
+      "One part of the car sacrifices itself to protect another.",
+      "Think about crumple zones and the passenger compartment."
+    ],
+    "criteria": [
+      [
+        "crumple",
+        "absorb",
+        "passenger",
+        "occupant",
+        "dummy",
+        "safety",
+        "protect"
+      ]
+    ],
+    "contentKind": "Written for Lateral",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Game-specific wording. No book text imported."
+    }
+  },
+  {
+    "id": "little-hotel",
+    "title": "A very expensive landing",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "house",
+    "category": "Words & assumptions",
+    "premise": "A woman moves a small metal object a few centimeters and immediately owes another player a large sum for a hotel. She has not booked a room. What are they doing?",
+    "solution": "They are playing Monopoly. The metal object is her playing piece, and she has landed on an opponent’s property with a hotel.",
+    "hints": [
+      "The hotel need not be a real building.",
+      "Both the movement and the payment follow game rules.",
+      "Think about a board with properties around its edge."
+    ],
+    "criteria": [["monopoly"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "raincoat",
+    "title": "Caught in the rain",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "rain",
+    "category": "Everyday oddities",
+    "premise": "A man walks outside in heavy rain without a hat, umbrella, or hood. His clothes get soaked, but not a single hair on his head gets wet. Why?",
+    "solution": "He is bald. There is no hair on his head to get wet.",
+    "hints": [
+      "He is not sheltered from the rain.",
+      "There is nothing special about the water.",
+      "How much hair does he have?"
+    ],
+    "criteria": [["bald", "no hair", "hairless"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "winter-crossing",
+    "title": "The bridge is closed",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "water",
+    "category": "Hidden context",
+    "premise": "A walker crosses a river without using its closed bridge, a boat, or any other vehicle. She does not swim or get wet. How?",
+    "solution": "It is winter and the river is frozen solid enough to walk across. She walks across the ice.",
+    "hints": [
+      "The river’s condition matters.",
+      "Water is not always liquid.",
+      "Consider the season."
+    ],
+    "criteria": [["frozen", "ice"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "headlights",
+    "title": "The unlit car",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "car",
+    "category": "Words & assumptions",
+    "premise": "A driver has no headlights on. A pedestrian in dark clothing steps into the road, and the driver sees him clearly and stops. There are no streetlights on. How can the driver see him?",
+    "solution": "It is daylight. Neither the car’s headlights nor the streetlights are needed to see the pedestrian.",
+    "hints": [
+      "Nothing says the scene takes place at night.",
+      "The light does not come from an artificial source.",
+      "The sun is out."
+    ],
+    "criteria": [["daylight", "daytime", "sun", "during the day"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "water-landing",
+    "title": "A landing with a splash",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "water",
+    "category": "Hidden context",
+    "premise": "A pilot deliberately lands a passenger aircraft on a lake. Nobody calls it an emergency, and the passengers step off onto a dock. Why?",
+    "solution": "The aircraft is a seaplane designed to take off and land on water. The lake is its normal destination.",
+    "hints": [
+      "The pilot is following the usual route.",
+      "Not every aircraft needs a runway on land.",
+      "Think about floats beneath the aircraft."
+    ],
+    "criteria": [["seaplane", "floatplane", "water plane", "amphibious"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "midnight-twins",
+    "title": "A day between them",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "clock",
+    "category": "Time & timing",
+    "premise": "Twins are born only a few minutes apart in the same hospital, yet their official birth dates are different. Neither record contains a mistake. How?",
+    "solution": "The first twin is born shortly before midnight and the second shortly after it. The calendar date changes between the births.",
+    "hints": [
+      "A date can change in an instant.",
+      "The few minutes include a particular time of day.",
+      "Think about midnight."
+    ],
+    "criteria": [["midnight", "different days", "date changed", "next day"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "boat-ladder",
+    "title": "The rising water",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "water",
+    "category": "Perspective",
+    "premise": "A ladder hangs securely from the side of a floating boat. As the tide rises, a marked rung stays the same distance above the water. Nobody adjusts the ladder. Why?",
+    "solution": "The boat floats upward as the tide rises, carrying the attached ladder with it. The rung and the water surface rise together.",
+    "hints": [
+      "The ladder is not attached to the shore.",
+      "What else moves when the tide rises?",
+      "A floating boat rises with the water."
+    ],
+    "criteria": [
+      ["boat", "ladder"],
+      ["rises", "rise", "floats", "floating", "upward"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "bottle-cork",
+    "title": "The cork inside",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "parcel",
+    "category": "Everyday oddities",
+    "premise": "A cork seals a bottle whose neck is wide enough for the cork to pass through. A woman gets the liquid out without breaking the bottle, drilling the cork, or pulling the cork out. How?",
+    "solution": "She pushes the cork down into the bottle, then pours the liquid through the now-open neck.",
+    "hints": [
+      "Removing the obstacle does not require removing it from the bottle.",
+      "There are two possible directions to move the cork.",
+      "Push rather than pull."
+    ],
+    "criteria": [["push"], ["cork"], ["inside", "into", "down"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "long-run",
+    "title": "Five kilometers, nowhere",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "flag",
+    "category": "Words & assumptions",
+    "premise": "A runner completes a five-kilometer run without ever leaving the same small area of the room. The distance is recorded correctly by her equipment. How?",
+    "solution": "She is running on a treadmill. The belt moves beneath her while she remains in the same area.",
+    "hints": [
+      "The floor beneath her does not stay still.",
+      "She is using exercise equipment.",
+      "A moving belt can measure a run."
+    ],
+    "criteria": [["treadmill"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "wrong-way",
+    "title": "The careful driver",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "car",
+    "category": "Words & assumptions",
+    "premise": "A licensed driver travels the wrong way along a one-way street. A police officer sees him and does not stop him. He is not on duty or exempt from any traffic rules. Why?",
+    "solution": "He is walking, not driving. Calling him a licensed driver describes the person, not his method of travel at that moment.",
+    "hints": [
+      "Having a driving license does not mean you are using it.",
+      "How is he traveling right now?",
+      "He has left the car behind."
+    ],
+    "criteria": [["walking", "on foot", "walks"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "silent-bell",
+    "title": "A bell nobody hears",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "music",
+    "category": "Science & senses",
+    "premise": "Inside a transparent chamber, a bell’s striker visibly hits the bell. It rings normally when the chamber is open, but after the air is removed, a nearby observer hears almost nothing. What changed?",
+    "solution": "Air has been pumped out of the chamber to create a vacuum. The bell still vibrates, but there is almost no air to carry the sound to the observer.",
+    "hints": [
+      "The moving parts still work.",
+      "Sound needs something to travel through.",
+      "The chamber has become a vacuum."
+    ],
+    "criteria": [
+      ["vacuum", "no air", "without air", "sound cannot travel", "sound needs"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "upturned-glass",
+    "title": "Not a drop",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "water",
+    "category": "Science & senses",
+    "premise": "A woman fills a glass with water, waits, then turns it upside down over a sink. She covers neither end, but no water pours out. Why?",
+    "solution": "She waited with the glass in a freezer until the water froze. The ice is still solid when she turns the glass over.",
+    "hints": [
+      "Where she waits matters.",
+      "Something changes before she turns the glass over.",
+      "The water is no longer liquid."
+    ],
+    "criteria": [["frozen", "froze", "ice"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "short-route",
+    "title": "The longer way down",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "map",
+    "category": "Hidden context",
+    "premise": "Engineers replace a very steep straight footpath with a much longer winding path. A wheelchair user can now make the journey without assistance, although it covers more distance. Why does the longer route help?",
+    "solution": "The winding path spreads the same change in height over more distance, reducing the slope. It is a switchback ramp that the wheelchair user can manage.",
+    "hints": [
+      "Distance is not the only difficulty.",
+      "Compare the height change with the length of each path.",
+      "A longer ramp can be less steep."
+    ],
+    "criteria": [["slope", "steep", "gradient", "ramp", "switchback"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "wet-towel",
+    "title": "Wetter by working",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "water",
+    "category": "Everyday oddities",
+    "premise": "An object becomes wetter each time it does its job, while the things it touches become drier. Nothing is heated. What is the object doing?",
+    "solution": "It is a towel absorbing water as it dries wet objects or skin.",
+    "hints": [
+      "Water moves from one thing to another.",
+      "The object holds on to moisture.",
+      "You might use it after a shower."
+    ],
+    "criteria": [["towel", "cloth", "sponge"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "photo-negative",
+    "title": "The dark snow",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "camera",
+    "category": "Perspective",
+    "premise": "A photographer points to a photograph of fresh white snow. In the image, the snow is dark and the shadows are pale. The film was developed correctly. Why?",
+    "solution": "She is looking at a photographic negative, where light and dark tones are reversed relative to a positive print.",
+    "hints": [
+      "The image is an intermediate step in traditional photography.",
+      "A correct image does not have to be a finished print.",
+      "The tones have been reversed."
+    ],
+    "criteria": [["negative", "inverted", "reversed tones"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "glass-wall",
+    "title": "The invisible barrier",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "door",
+    "category": "Everyday oddities",
+    "premise": "A person can see an open shop clearly, including the people inside. Walking directly toward the entrance, she bumps into something she could not see. Nothing magical is involved. What happened?",
+    "solution": "The shop’s clear glass door was closed. The shop was open for business, but its door was not physically open.",
+    "hints": [
+      "“Open” can describe a business rather than a doorway.",
+      "The obstacle lets light through.",
+      "The door is made of clear glass."
+    ],
+    "criteria": [["glass"], ["door", "closed", "window"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "backward-clock",
+    "title": "The backward clock",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "clock",
+    "category": "Perspective",
+    "premise": "A clock appears to run backward when a customer looks at it, but the clockmaker says it works correctly. The clock is ordinary and has not been altered. How is the customer viewing it?",
+    "solution": "The customer is looking at the clock in a mirror. Its hands appear to turn in the opposite direction in the reflected image.",
+    "hints": [
+      "The clock and the view of the clock are different things.",
+      "Something reverses the image.",
+      "Think of a mirror."
+    ],
+    "criteria": [["mirror", "reflection", "reflected"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "no-postage",
+    "title": "The hand-delivered letter",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "letter",
+    "category": "Words & assumptions",
+    "premise": "A woman writes a letter, seals it in an envelope, and puts the recipient’s name on the front. It reaches him that afternoon without a stamp, courier, or postal worker. How?",
+    "solution": "She hands the envelope to the recipient herself. A written letter does not have to go through the postal system.",
+    "hints": [
+      "Nobody said they were far apart.",
+      "The sender can also carry the letter.",
+      "She gives it to him in person."
+    ],
+    "criteria": [["hands", "handed", "herself", "in person", "personally"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "same-seat",
+    "title": "Two seats, one chair",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "person",
+    "category": "Hidden context",
+    "premise": "Two people sit in the same numbered seat during the same performance, but they never share it or sit on each other. There is no break in the performance. How?",
+    "solution": "The performance is being shown simultaneously in two different cinemas. They are in identically numbered seats in different auditoriums.",
+    "hints": [
+      "A seat number is not unique everywhere.",
+      "The performance can reach more than one location.",
+      "They are watching the same screening in different cinemas."
+    ],
+    "criteria": [
+      ["different", "separate"],
+      ["cinema", "theater", "theatre", "auditorium", "screening"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "practice-door",
+    "title": "A key with no lock",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "music",
+    "category": "Words & assumptions",
+    "premise": "A teacher asks a student to press a key. The student does, and everyone in the room hears a note. There is no computer in use. What kind of key is it?",
+    "solution": "It is a piano key. Pressing it makes the instrument sound a note.",
+    "hints": [
+      "A key need not unlock anything.",
+      "The setting could be a music lesson.",
+      "Think about a piano keyboard."
+    ],
+    "criteria": [["piano", "organ", "musical keyboard", "instrument"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "empty-theater",
+    "title": "The empty audience",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "camera",
+    "category": "Work & play",
+    "premise": "A performer gives a live show in an empty theater. Thousands of people watch at exactly the same time, but none is seated in the theater. How?",
+    "solution": "The show is being broadcast or livestreamed. The audience is watching remotely while the performer is live in the empty theater.",
+    "hints": [
+      "Being live does not require being in the same room.",
+      "The audience is elsewhere.",
+      "A camera can carry the performance to them."
+    ],
+    "criteria": [
+      [
+        "broadcast",
+        "livestream",
+        "live stream",
+        "streamed",
+        "televised",
+        "television"
+      ]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "full-calendar",
+    "title": "A shorter month",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "clock",
+    "category": "Time & timing",
+    "premise": "A subscription charges the same amount every day. One month’s bill is lower than the previous month’s, although the daily price and service never changed. No discount was applied. Why?",
+    "solution": "The second month contains fewer days, so fewer daily charges are added up.",
+    "hints": [
+      "A month is not a fixed number of days.",
+      "The daily charge is the same; the number of charges is not.",
+      "Compare the lengths of the months."
+    ],
+    "criteria": [
+      ["fewer days", "less days", "shorter month", "february", "28", "30 days"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "old-news",
+    "title": "Tomorrow’s date today",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "clock",
+    "category": "Time & timing",
+    "premise": "A traveler reads a live message from a friend. The friend truthfully says it is already tomorrow’s date where she is, even though they are messaging at the same instant. Neither clock is wrong. How?",
+    "solution": "They are in time zones on different calendar dates. It can be late on one date in one place and already the next date elsewhere.",
+    "hints": [
+      "A single instant has different local times.",
+      "The friends are not necessarily in the same country.",
+      "Think about time zones and the date line."
+    ],
+    "criteria": [
+      ["time zone", "timezones", "time zones", "date line", "dateline"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "tiny-distance",
+    "title": "A journey by fingertip",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "map",
+    "category": "A matter of scale",
+    "premise": "A child traces a journey of several hundred kilometers with one finger in only a few seconds. She does not move from her chair. What is she touching?",
+    "solution": "She is tracing the route on a map. The distance belongs to the real journey represented by the map, not to the movement of her finger.",
+    "hints": [
+      "The journey is represented at a smaller scale.",
+      "She is not actually traveling along the road.",
+      "A map fits a large region onto a small surface."
+    ],
+    "criteria": [["map", "atlas", "globe"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "vanishing-writing",
+    "title": "The disappearing message",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "letter",
+    "category": "Science & senses",
+    "premise": "A child writes a visible message on a dark outdoor paving stone using only a brush and clear water. Later the stone is dry and the message is gone. Nobody wipes it away. Why?",
+    "solution": "The water temporarily darkened the stone. It evaporated, returning the stone to its dry color and making the writing disappear.",
+    "hints": [
+      "The brush leaves water rather than ink.",
+      "Wet stone can look darker than dry stone.",
+      "The water evaporates."
+    ],
+    "criteria": [["evaporat", "dried", "drying", "water dries"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "heavier-bag",
+    "title": "The lighter suitcase",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "parcel",
+    "category": "Everyday oddities",
+    "premise": "A traveler’s suitcase is over the airline’s weight limit. Without removing anything from the suitcase, she makes it weigh less on the scale. It had been resting on all four wheels, and nobody tampers with the scale. How?",
+    "solution": "She had been pressing down on the suitcase with her hand. She stops applying that extra force, so the scale shows only the suitcase’s weight.",
+    "hints": [
+      "The contents are not the only source of downward force.",
+      "Pay attention to what her hands were doing.",
+      "She stops leaning on the suitcase."
+    ],
+    "criteria": [
+      ["press", "lean", "push", "hand"],
+      ["stop", "remove", "lift", "release", "let go", "no longer"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "one-light",
+    "title": "The shadow with no owner",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "light",
+    "category": "Perspective",
+    "premise": "A photographer captures a person’s shadow on a wall, but the person is not anywhere inside the photograph. No image editing is used. How?",
+    "solution": "The person is standing outside the camera’s frame but between a light and the wall. The camera frames only the shadow on the wall.",
+    "hints": [
+      "The photograph shows only part of the scene.",
+      "The light, the person, and the camera need not be in the same place.",
+      "The person is outside the frame."
+    ],
+    "criteria": [
+      ["outside", "out of"],
+      ["frame", "shot", "view", "picture"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "borrowed-voice",
+    "title": "A voice from yesterday",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "music",
+    "category": "Time & timing",
+    "premise": "A woman hears herself speaking clearly while her own mouth stays closed. Nobody is imitating her. How?",
+    "solution": "She is listening to a recording of her own voice made earlier.",
+    "hints": [
+      "The voice does not have to be produced at that moment.",
+      "Something preserved the sound.",
+      "She is playing back a recording."
+    ],
+    "criteria": [["recording", "recorded", "playback", "voice memo"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "unbroken-window",
+    "title": "A broken window on purpose",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "house",
+    "category": "Work & play",
+    "premise": "A worker taps a brand-new pane with a small tool, and it breaks into many small pieces. His supervisor approves: the pane has passed its test. Why?",
+    "solution": "They are testing tempered safety glass. Its breaking into small pieces rather than long sharp shards is the expected behavior of a destructive quality test.",
+    "hints": [
+      "The test is meant to destroy its sample.",
+      "The shape of the broken pieces matters.",
+      "Think about safety glass."
+    ],
+    "criteria": [["tempered", "safety glass", "toughened"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "hollow-cake",
+    "title": "The cake that never spoils",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "food",
+    "category": "Hidden context",
+    "premise": "A beautiful wedding cake has stood in a shop window for months without refrigeration. It never goes stale, and the shop does not replace it. Why?",
+    "solution": "It is an imitation display cake, made from non-edible materials to show the shop’s designs. It is not food.",
+    "hints": [
+      "A display does not have to be edible.",
+      "The cake is there to show a design.",
+      "It is a model cake."
+    ],
+    "criteria": [
+      [
+        "fake",
+        "model",
+        "imitation",
+        "display cake",
+        "not edible",
+        "not real",
+        "dummy cake"
+      ]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "squeezed-portrait",
+    "title": "The stretched face",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "mirror",
+    "category": "Perspective",
+    "premise": "A visitor sees her face stretched tall and thin, then short and wide, although she does not change her expression or use a camera. Where is she looking?",
+    "solution": "She is looking into curved funhouse mirrors, which distort the reflected image in different ways.",
+    "hints": [
+      "Her face has not physically changed.",
+      "The surface she looks into changes the image.",
+      "Curved mirrors can stretch reflections."
+    ],
+    "criteria": [
+      ["mirror"],
+      ["curved", "funhouse", "distort", "concave", "convex"]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "too-many-hats",
+    "title": "The hat that fits nobody",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "person",
+    "category": "A matter of scale",
+    "premise": "A maker carefully finishes a hat that is much too small for any person. The customer is satisfied, and the maker measured correctly. Who is the hat for?",
+    "solution": "The hat is made for a doll. The customer ordered a miniature accessory, not a hat for a person.",
+    "hints": [
+      "The wearer is not human.",
+      "The size is intentional.",
+      "Think of miniature clothing."
+    ],
+    "criteria": [["doll", "toy", "miniature"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "loud-reading",
+    "title": "A book she can hear",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "book",
+    "category": "Words & assumptions",
+    "premise": "A woman says she finished a novel during a long drive. She was the driver the entire time and never looked at a page or screen while driving. How?",
+    "solution": "She listened to the novel as an audiobook while driving. Finishing a book does not have to mean reading printed pages.",
+    "hints": [
+      "The story can reach her without using her eyes.",
+      "Someone else is narrating it.",
+      "She is listening to an audiobook."
+    ],
+    "criteria": [["audiobook", "audio book", "listened", "listening"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "empty-frame",
+    "title": "The painting behind her",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "mirror",
+    "category": "Perspective",
+    "premise": "A woman faces a wall with no painting on it. She can clearly see a painting hanging on the wall behind her, without turning her head or using a camera. How?",
+    "solution": "There is a mirror on the wall in front of her. It reflects the painting on the wall behind her.",
+    "hints": [
+      "She sees an image of the painting.",
+      "The wall in front can hold something other than a painting.",
+      "A mirror reflects what is behind her."
+    ],
+    "criteria": [["mirror", "reflection"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "double-payment",
+    "title": "Paying to give it away",
+    "difficulty": "Tricky",
+    "minutes": "10–15",
+    "theme": "parcel",
+    "category": "Hidden context",
+    "premise": "A woman pays a company to take away a working refrigerator. The company is not buying it, and she does not expect any money back. The arrangement is exactly what she wants. Why?",
+    "solution": "She needs the refrigerator removed and pays for a collection or disposal service. Its working condition does not mean she can or wants to transport it herself.",
+    "hints": [
+      "The payment buys a service rather than an object.",
+      "The refrigerator is inconvenient for her to move.",
+      "She is paying for collection and removal."
+    ],
+    "criteria": [
+      [
+        "removal",
+        "collection",
+        "disposal",
+        "haul",
+        "take away",
+        "transport",
+        "move it"
+      ]
+    ],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  },
+  {
+    "id": "missed-call",
+    "title": "The phone that never rang",
+    "difficulty": "Gentle",
+    "minutes": "5–10",
+    "theme": "music",
+    "category": "Everyday oddities",
+    "premise": "A man receives an incoming call on his phone. He notices it immediately, although the phone makes no sound and he cannot see its screen. How?",
+    "solution": "The phone is in vibration mode, and he feels it vibrating in his pocket or hand.",
+    "hints": [
+      "An alert need not be heard or seen.",
+      "Another sense can detect it.",
+      "The phone vibrates."
+    ],
+    "criteria": [["vibrat", "haptic"]],
+    "facts": [],
+    "contentKind": "Lateral edition",
+    "provenance": {
+      "type": "new-wording",
+      "note": "Written for this game using familiar mechanisms or newly composed scenarios; not transcribed from a source collection."
+    }
+  }
+]
