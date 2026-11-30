@@ -41,6 +41,12 @@ async function restoreProgress(){
  let count=0;for(const row of data){if(!local[row.puzzle_id]){const safe=cleanProgress({[row.puzzle_id]:row.state});if(safe[row.puzzle_id]){local[row.puzzle_id]=safe[row.puzzle_id];count++;}}}
  localStorage.setItem('lateral-v1',JSON.stringify(local));message(`Restored ${count} puzzles to this browser. Existing browser progress was kept.`);
 }
+async function exportProgress(){
+ const {data,error}=await client.from('puzzle_progress').select('puzzle_id,state,updated_at').eq('user_id',session.user.id);if(error)throw error;
+ const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),progress:data},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lateral-puzzle-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ message(`Downloaded ${data.length} cloud puzzle records. Browser-only progress is not included.`);
+}
 async function init(){
  const r=await fetch('/api/account');if(!r.ok)throw Error('Accounts are unavailable. Please try again later.');config=await r.json();
  client=createClient(config.supabaseUrl,config.publishableKey,{auth:{flowType:'pkce',detectSessionInUrl:true}});
@@ -49,6 +55,7 @@ async function init(){
  $('signout').onclick=()=>run($('signout'),async()=>{const {error}=await client.auth.signOut();if(error)throw error;await refresh();});
  $('subscribe').onclick=()=>run($('subscribe'),async()=>{const r=await api('checkout');if(new URL(r.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination.');location.assign(r.url);});
  $('manage').onclick=()=>run($('manage'),async()=>{const r=await api('portal');if(new URL(r.url).hostname!=='billing.stripe.com')throw Error('Invalid billing destination.');location.assign(r.url);});
+ $('export').onclick=()=>run($('export'),exportProgress);
  $('refresh').onclick=()=>run($('refresh'),refresh);$('import').onclick=()=>run($('import'),importProgress);$('restore').onclick=()=>run($('restore'),restoreProgress);
  await refresh();
  client.auth.onAuthStateChange(()=>{setTimeout(()=>refresh().catch(e=>message(e.message)),0);});

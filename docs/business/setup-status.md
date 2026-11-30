@@ -2,7 +2,7 @@
 
 ## Stripe
 - Dedicated live account: acct_1UhIbqD7QKbNO0N5 (Lateral Puzzle).
-- Activation submitted by owner. Cards pending Stripe review; dashboard estimates 2–3 days. Do not call live checkout tested or ready.
+- Latest account-status dashboard check on November 29: no active tasks; Payments and Payouts Active. Cartes Bancaires and Scalapay remain Paused. Live checkout itself is still disabled and untested.
 - Product: prod_VikELOYNwFsGq3. Price: price_1UhIk3D7QKbNO0N5UxbKi8kw ($9 USD monthly).
 - Portal configuration: bpc_1UhIlfD7QKbNO0N5tivVSXSq.
 - Portal login: https://billing.stripe.com/p/login/28EcN4dQIdavgzm78U8IU00
@@ -30,7 +30,7 @@
 
 ## Remaining
 1. Production deployment 593329c is READY, AUTH_ENABLED=true and checkoutEnabled=false verified. Owner email-link sign-in and authenticated membership status succeeded. Keep PAYMENTS_ENABLED off until billing checks pass.
-2. Test owner-only progress access. Sandbox checkout, guide access, duplicate protection, portal cancellation, simulated expiry and failed initial payment passed. Stripe review and live restricted-key compatibility still need verification before paid enrollment.
+2. Test owner-only progress access. Sandbox checkout, guide access, duplicate protection, portal cancellation, simulated expiry and failed initial payment passed. Live restricted-key API compatibility still needs verification before paid enrollment; Stripe now reports Payments and Payouts Active.
 3. Publish accurate privacy/terms before public paid enrollment; confirm support and data deletion workflow.
 4. Confirm approved public mailing address for business outreach. No messages sent, no customers or revenue claimed.
 
@@ -43,3 +43,8 @@
 - Sandbox default portal had a cancellation survey enabled; live configuration previously has it disabled. Testing did not alter the live portal.
 - Test account mappings and identity are isolated in-memory fixtures. This verifies Stripe behavior through app handlers, not production Supabase mapping writes or production restricted-key permissions. Live payments remain disabled.
 - Raw results preserve the earlier cancellation-status failure followed by its successful retest. See stripe-sandbox-results.json; latest result per named check is authoritative.
+
+## Launch readiness follow-up
+- Transactional RLS test passed using two temporary auth users: owner update allowed; cross-user read/update/delete/insert/ownership-transfer denied; browser billing SELECT denied. Entire transaction rolled back, leaving no QA records.
+- Stripe production key scope visually verified unchanged: Customers/Checkout Sessions/Customer Portal Write; Subscriptions/Invoices Read; remaining scopes None. This is scope inspection, not a live API invocation test.
+- Added privacy notice, early-pilot terms, support/account-deletion instructions, and cloud-progress JSON download. Paid terms/refund policy must be finalized before opening paid enrollment.

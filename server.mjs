@@ -6,6 +6,9 @@ import accountHandler from "./api/account.js";
 import playHandler from "./api/play.js";
 import { send } from "./lib/http.mjs";
 const files = {
+  "/privacy": "privacy.html",
+  "/terms": "terms.html",
+  "/support": "support.html",
   "/account": "account.html",
   "/account.css": "account.css",
   "/account.bundle.js": "account.bundle.js",
