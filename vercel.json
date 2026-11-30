@@ -4,19 +4,31 @@
   "outputDirectory": "public",
   "buildCommand": "npm test",
   "functions": {
-    "api/play.js": { "maxDuration": 30 },
-    "api/puzzles.js": { "maxDuration": 10 }
+    "api/play.js": {
+      "maxDuration": 30
+    },
+    "api/puzzles.js": {
+      "maxDuration": 10
+    }
   },
   "rewrites": [
-    { "source": "/", "destination": "/game.html" },
-    { "source": "/mockups", "destination": "/mockups.html" },
-    { "source": "/classic", "destination": "/index.html" }
+    {
+      "source": "/mockups",
+      "destination": "/mockups.html"
+    },
+    {
+      "source": "/classic",
+      "destination": "/classic.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"

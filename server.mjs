@@ -5,14 +5,14 @@ import puzzleHandler from "./api/puzzles.js";
 import playHandler from "./api/play.js";
 import { send } from "./lib/http.mjs";
 const files = {
-  "/": "game.html",
+  "/": "index.html",
   "/game.css": "game.css",
   "/game.js": "game.js",
   "/game-state.js": "game-state.js",
   "/mockups": "mockups.html",
   "/mockups.css": "mockups.css",
   "/mockups.js": "mockups.js",
-  "/classic": "index.html",
+  "/classic": "classic.html",
   "/style.css": "style.css",
   "/app.js": "app.js",
 };

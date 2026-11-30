@@ -1,9 +1,237 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222b43"><title>Lateral — A little less obvious.</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head><body>
-<header><a class="brand" href="/" aria-label="Lateral home"><span class="brand-mark">↱</span> lateral<span class="brand-dot">.</span></a><nav><a href="#library">The puzzle shelf</a><button id="how">How to play <span>↗</span></button></nav><span class="header-note">For the wonderfully curious.</span></header>
-<main><section class="intro"><div><span class="intro-note"><span class="spark">✳</span> Small stories. Unexpected answers.</span><h1>A little less obvious.</h1><p>The story is only half the story. Ask yes-or-no questions.<br>Follow your curiosity. Find the twist.</p></div><div class="intro-aside"><span class="loop">?</span><p>Good questions beat<br>good guesses.</p></div></section>
-<section class="game" aria-label="Puzzle game"><div class="story"><div class="story-top"><span id="case-label">On the case</span><span id="difficulty" class="difficulty"></span></div><div class="scene" id="scene" aria-hidden="true"></div><div class="story-copy"><span id="duration"></span><h2 id="title"></h2><p id="premise"></p></div><div class="story-bottom"><span>Think outside the obvious.</span><button id="next" aria-label="Play next puzzle">Next puzzle ↗</button></div></div>
-<div class="investigation"><div class="host-heading"><div class="host-avatar">✳</div><div><h3>Your questioning room</h3><span id="host-status">Loading your host…</span></div><span id="count">0 questions</span></div><div id="transcript" role="log" aria-label="Question history" aria-live="polite"></div><div class="compose"><div class="input-tabs"><button class="selected" id="ask-tab" aria-pressed="true">Ask a question</button><button id="guess-tab" aria-pressed="false">I have a theory</button></div><form id="question-form"><label class="sr-only" for="question">Your question or theory</label><textarea id="question" rows="2" maxlength="600" placeholder="Ask one yes-or-no question…" required></textarea><button id="submit" type="submit" aria-label="Send question">↑</button></form><div id="error" role="alert"></div><div class="tools"><button id="hint">☼ Get a hint <span id="hint-count">0/3</span></button><button id="reveal">Reveal the answer</button></div></div></div></section>
-<section class="shelf" id="library"><div class="shelf-heading"><div><h2>More rabbit holes.</h2><p>A fresh perspective is all you need.</p></div><label class="filter-label">Difficulty <select id="filter"><option value="all">All puzzles</option><option>Gentle</option><option>Tricky</option></select></label></div><div id="puzzle-grid"></div></section>
-<footer><a class="brand" href="/">lateral.</a><p>There’s always another way to look at it.</p><span>Take your time. Get curious.</span></footer></main>
-<dialog id="dialog"><button id="close-dialog" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#56675e" />
+    <title>Lateral — A different way to think</title>
+    <link rel="stylesheet" href="/mockups.css" />
+    <link rel="stylesheet" href="/game.css" />
+    <script src="/game.js" type="module"></script>
+  </head>
+  <body class="actual-game">
+    <a class="skip-link" href="#question">Skip to your question</a>
+    <header class="game-nav">
+      <a href="/" class="nav-brand"
+        >lateral<span>Curiosity gets you somewhere.</span></a
+      >
+      <nav class="theme-switch" aria-label="Game appearance">
+        <button data-theme="desk" aria-pressed="true">Evidence desk</button
+        ><button data-theme="angle" aria-pressed="false">
+          A different angle
+        </button>
+      </nav>
+      <div class="nav-links">
+        <a href="#library">Puzzle library</a
+        ><button id="how" type="button">How to play</button>
+      </div>
+    </header>
+    <main>
+      <div class="game-breadcrumb">
+        <span id="breadcrumb">Opening your case…</span
+        ><span id="saved-indicator" role="status"
+          >Progress stays on this browser</span
+        >
+      </div>
+      <section id="experience" class="desk" aria-label="Puzzle game">
+        <div class="world-header">
+          <span class="wordmark"
+            >lateral<span class="logo-symbol" aria-hidden="true">↱</span></span
+          ><span class="world-tagline" id="tagline"
+            >Department of curious circumstances</span
+          ><span class="case-status" id="case-status">Case open</span>
+        </div>
+        <div class="play-layout">
+          <article class="premise">
+            <div class="story-meta">
+              <span id="story-label">The case file</span
+              ><span id="difficulty"></span>
+            </div>
+            <h1 id="puzzle-title">A little<br />mystery awaits.</h1>
+            <p class="premise-text" id="premise"></p>
+            <p class="story-question" id="story-question">
+              What’s the missing piece?
+            </p>
+          </article>
+          <div class="exhibit">
+            <div class="paperclip" aria-hidden="true"></div>
+            <div class="illustration-frame">
+              <svg id="architecture" viewBox="0 0 340 300" aria-hidden="true">
+                <g class="architecture">
+                  <path
+                    class="building-side"
+                    d="M95 70 183 24 258 64 170 111Z"
+                  />
+                  <path
+                    class="building-front"
+                    d="M95 70 170 111 170 258 95 217Z"
+                  />
+                  <path
+                    class="building-right"
+                    d="M170 111 258 64 258 210 170 258Z"
+                  />
+                  <path
+                    class="door-left"
+                    d="M108 111 132 124 132 218 108 205Z"
+                  />
+                  <path
+                    class="door-right"
+                    d="M135 126 158 139 158 232 135 219Z"
+                  />
+                  <path class="window" d="M192 128 236 105 236 132 192 155Z" />
+                  <path
+                    class="stairs"
+                    d="M182 250v-17l16-8v-17l16-8v-17l16-8v-17l16-8v-17l16-8"
+                  />
+                  <path
+                    class="ground"
+                    d="M45 219 170 287 300 218M50 249l69-36M243 248l-40-23"
+                  />
+                  <path class="roof-line" d="m115 66 67-34 54 29-66 35Z" />
+                  <path
+                    class="floor-lines"
+                    d="m95 94 75 41 88-46M95 197l75 41 88-48"
+                  />
+                </g>
+                <g class="rain">
+                  <path
+                    d="m45 71-4 12m23-44-4 12m220 6-4 12m23 25-4 12m-228 6-4 12m209 27-4 12"
+                  />
+                </g></svg
+              ><svg
+                id="case-art"
+                viewBox="0 0 340 300"
+                aria-hidden="true"
+              ></svg>
+            </div>
+            <div class="exhibit-caption">
+              <span id="exhibit-label">Exhibit / The scene</span
+              ><button
+                id="rotate"
+                type="button"
+                aria-label="Rotate the illustration"
+              >
+                ↻ Change your angle
+              </button>
+            </div>
+          </div>
+          <aside class="notebook">
+            <div class="notebook-heading">
+              <span class="host-dot" aria-hidden="true"></span>
+              <h2 id="notebook-title">Your field notes</h2>
+              <span id="question-count">0 asked</span>
+            </div>
+            <div
+              id="history"
+              role="log"
+              aria-label="Your questions and host answers"
+              aria-live="polite"
+            ></div>
+            <span class="host-status" id="host-status"
+              >Connecting your host…</span
+            >
+          </aside>
+          <form id="question-form" class="question-workbench">
+            <div id="active-composer">
+              <div class="input-heading">
+                <label for="question" id="input-label">Your next question</label
+                ><button id="theory" type="button" aria-pressed="false">
+                  I have a theory
+                </button>
+              </div>
+              <div class="input-row">
+                <textarea
+                  id="question"
+                  rows="2"
+                  maxlength="600"
+                  required
+                  placeholder="Ask a yes-or-no question…"
+                  disabled
+                ></textarea
+                ><button class="send" id="send" type="submit" disabled>
+                  Ask ↗
+                </button>
+              </div>
+              <div class="input-foot">
+                <button id="hint" type="button" disabled>
+                  A little nudge <span id="hints">0/3</span></button
+                ><button id="reveal" type="button" disabled>
+                  Reveal the answer
+                </button>
+              </div>
+            </div>
+            <div id="completed-panel" hidden>
+              <span class="complete-symbol" aria-hidden="true">✓</span>
+              <h2 id="complete-title">Case closed.</h2>
+              <p id="complete-copy"></p>
+              <button class="send" id="next" type="button">
+                Find another mystery ↗</button
+              ><button id="restart" type="button">Play this one again</button>
+            </div>
+            <p id="error" role="alert"></p>
+          </form>
+        </div>
+        <div class="world-footer">
+          <span id="footer-note">Leave assumptions at the door.</span
+          ><span>No clock. Follow your curiosity.</span>
+        </div>
+      </section>
+      <section class="library" id="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <span id="library-meta">The collection</span>
+            <h2 id="library-title">More curious circumstances.</h2>
+            <p>A small story can hide a very different world.</p>
+          </div>
+          <p id="progress-summary"></p>
+        </div>
+        <div class="library-controls">
+          <label class="search-label"
+            ><span class="sr-only">Search puzzles</span
+            ><input
+              id="search"
+              type="search"
+              placeholder="Find a puzzle…"
+              maxlength="100" /></label
+          ><label
+            >Difficulty
+            <select id="difficulty-filter">
+              <option value="all">Any difficulty</option>
+              <option>Gentle</option>
+              <option>Tricky</option>
+            </select></label
+          ><label
+            >Progress
+            <select id="status-filter">
+              <option value="all">All puzzles</option>
+              <option value="unplayed">Not started</option>
+              <option value="progress">In progress</option>
+              <option value="solved">Solved</option>
+            </select></label
+          ><span id="result-count" role="status"></span>
+        </div>
+        <div id="puzzle-grid"></div>
+        <div id="no-results" hidden>
+          <p>No mysteries match those filters.</p>
+          <button id="clear-filters" type="button">Show all puzzles</button>
+        </div>
+      </section>
+      <footer class="page-footer">
+        <span>lateral.</span>
+        <p>Good questions open unexpected doors.</p>
+        <a href="/mockups">The design studies ↗</a>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <button id="close-dialog" type="button" aria-label="Close dialog">
+        ×
+      </button>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" type="button">Keep investigating</button
+        ><button id="dialog-confirm" type="button"></button>
+      </div>
+    </dialog>
+  </body>
+</html>
