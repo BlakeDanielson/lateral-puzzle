@@ -16,7 +16,7 @@
 - public.puzzle_progress: user_id UUID references auth.users ON DELETE CASCADE, puzzle_id text <=100, state JSON object <=32000 bytes, updated_at timestamp, composite primary key. RLS owner-only select/insert/update/delete; UPDATE has USING and WITH CHECK. Authenticated grants only, no anonymous access.
 - public.billing_customers: user_id UUID primary key references auth.users ON DELETE CASCADE, unique stripe_customer_id text, created_at timestamp. RLS enabled; no client grants or policies, service_role only. Advisor INFO about no policy is intentional default deny for this server-only table.
 - SQL verified anonymous billing SELECT and authenticated billing INSERT are false.
-- No users or real billing records inserted. Auth/billing implementation now in progress; paid enrollment remains disabled until integration tests and email setup pass.
+- Owner test account invited through Supabase on November 29. No real billing records inserted. Paid enrollment remains disabled pending billing tests and activation.
 - SDKs pinned: supabase-js 2.119.2, stripe 23.2.0, esbuild 0.28.2.
 - Production email sign-in requires custom SMTP; Supabase default email service only sends to project team addresses. Do not disable email verification to work around this. Need sending domain/provider setup before public signup.
 
@@ -25,10 +25,11 @@
 - Sender: Lateral Puzzle <puzzles@send.blakemakesthings.com>. SMTP smtp.resend.com:465, username resend. Supabase showed Successfully updated settings and stored password hidden.
 - Site URL and exact redirect allowlist: https://lateral-puzzle.vercel.app/account.
 - Owner approved transfer of the project's existing server secret to Vercel Production only. SUPABASE_SECRET_KEY saved as Sensitive; UI confirmed success. New deployment required.
-- Actual email delivery and completed sign-in have not yet been tested.
+- SMTP test: Supabase sent owner invitation to blakejdanielson@gmail.com; Resend marked delivered (email ID 01a22a0f-8cba-7c3e-b864-a9dac4297c62). Completed browser sign-in still needs verification.
+- AUTH_ENABLED=true configured for Production after successful delivery check; account page remains unlisted/noindex. PAYMENTS_ENABLED remains absent/false.
 
 ## Remaining
-1. Deploy account implementation and verify production behavior. Keep AUTH_ENABLED and PAYMENTS_ENABLED off until their respective checks pass.
+1. Account implementation deployed from a73d957. Verify next deployment picks up AUTH_ENABLED and complete browser sign-in test. Keep PAYMENTS_ENABLED off until billing checks pass.
 2. Test email sign-in and owner-only progress access. Validate subscription creation/cancellation and access with sandbox credentials; Stripe review must clear before live paid enrollment.
 3. Publish accurate privacy/terms before public paid enrollment; confirm support and data deletion workflow.
 4. Confirm approved public mailing address for business outreach. No messages sent, no customers or revenue claimed.
