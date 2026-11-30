@@ -30,7 +30,7 @@
 
 ## Remaining
 1. Production deployment 593329c is READY, AUTH_ENABLED=true and checkoutEnabled=false verified. Owner email-link sign-in and authenticated membership status succeeded. Keep PAYMENTS_ENABLED off until billing checks pass.
-2. Test owner-only progress access. Sandbox checkout, guide access, duplicate protection, portal cancellation, simulated expiry and failed initial payment passed. Live restricted-key API compatibility still needs verification before paid enrollment; Stripe now reports Payments and Payouts Active.
+2. Test owner-only progress access. Sandbox checkout, guide access, duplicate protection, portal cancellation, simulated expiry and failed initial payment passed. Live restricted-key read checks passed; live write operations and production customer mapping still need verification before paid enrollment. Stripe reports Payments and Payouts Active.
 3. Publish accurate privacy/terms before public paid enrollment; confirm support and data deletion workflow.
 4. Confirm approved public mailing address for business outreach. No messages sent, no customers or revenue claimed.
 
@@ -48,3 +48,11 @@
 - Transactional RLS test passed using two temporary auth users: owner update allowed; cross-user read/update/delete/insert/ownership-transfer denied; browser billing SELECT denied. Entire transaction rolled back, leaving no QA records.
 - Stripe production key scope visually verified unchanged: Customers/Checkout Sessions/Customer Portal Write; Subscriptions/Invoices Read; remaining scopes None. This is scope inspection, not a live API invocation test.
 - Added privacy notice, early-pilot terms, support/account-deletion instructions, and cloud-progress JSON download. Paid terms/refund policy must be finalized before opening paid enrollment.
+
+## Production billing read verification — November 29, 2026
+- Production deployment c712ccb is READY at https://lateral-puzzle.vercel.app (Vercel build approximately 11 seconds).
+- Signed-in owner ran the deployed Check billing connection tool: Customers, Subscriptions (expanded latest invoice), Invoices, Checkout Sessions and live portal configuration all PASS.
+- Portal check confirms live mode, active configuration and cancellation at period end.
+- Diagnostic access is restricted server-side to the configured owner user ID. Results contain pass/fail labels only, not customer records or credentials. All 22 local tests passed before deployment, including unauthorized-access denial and sanitized output.
+- No live checkout, customer, charge or subscription was created. Write permissions and production customer mapping are not validated by these read checks. Paid enrollment remains disabled.
+- Next launch work: verify live customer/checkout/portal creation without a payment, finalize paid offer/refund terms, then complete the paid-enrollment release checklist.

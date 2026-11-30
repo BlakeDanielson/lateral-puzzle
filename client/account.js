@@ -56,6 +56,7 @@ async function init(){
  $('subscribe').onclick=()=>run($('subscribe'),async()=>{const r=await api('checkout');if(new URL(r.url).hostname!=='checkout.stripe.com')throw Error('Invalid checkout destination.');location.assign(r.url);});
  $('manage').onclick=()=>run($('manage'),async()=>{const r=await api('portal');if(new URL(r.url).hostname!=='billing.stripe.com')throw Error('Invalid billing destination.');location.assign(r.url);});
  $('billing-check').onclick=()=>run($('billing-check'),async()=>{const result=await api('billing-check');$('billing-check-result').textContent=result.checks.map(c=>`${c.ok?'PASS':'FAIL'}: ${c.name}${c.error?' — '+c.error:''}`).join('\n')+'\n'+result.scope;});
+ $('billing-write-check').onclick=()=>run($('billing-write-check'),async()=>{const result=await api('billing-write-check');$('billing-check-result').textContent=result.checks.map(c=>`${c.ok?'PASS':'FAIL'}: ${c.name}${c.error?' — '+c.error:''}`).join('\n')+'\n'+result.scope;});
  $('export').onclick=()=>run($('export'),exportProgress);
  $('refresh').onclick=()=>run($('refresh'),refresh);$('import').onclick=()=>run($('import'),importProgress);$('restore').onclick=()=>run($('restore'),restoreProgress);
  await refresh();
